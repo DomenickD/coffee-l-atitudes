@@ -28,7 +28,7 @@ test.describe("Coffee Latitudes 2.0 — Headless Square Storefront E2E", () => {
     }
   });
 
-  test("Phase 0: Solid dark header, real logo, clean footer without dev links, audio element, and single active nav", async ({
+  test("Phase 0: Solid dark header, real logo, clean footer without dev links, and single active nav", async ({
     page,
   }) => {
     await page.goto("/");
@@ -40,9 +40,6 @@ test.describe("Coffee Latitudes 2.0 — Headless Square Storefront E2E", () => {
       (el) => window.getComputedStyle(el).backgroundColor
     );
     expect(bgColor).toBe("rgb(18, 13, 10)");
-
-    // Audio element exists in DOM
-    await expect(page.getByTestId("ambient-audio-element")).toBeAttached();
 
     // Footer has no dev links and links address to Google Maps
     const footer = page.locator("footer#contact");

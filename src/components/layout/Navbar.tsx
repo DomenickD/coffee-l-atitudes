@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/components/cart/CartContext";
-import { AmbientAudioToggle } from "@/components/audio/AmbientAudioToggle";
 import { CoffeeLatitudesLogo } from "@/components/brand/CoffeeLatitudesLogo";
 
 const NAV_LINKS = [
@@ -116,10 +115,8 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Audio Toggle + Bag Button + Mobile Hamburger */}
+        {/* Bag Button + Mobile Hamburger */}
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <AmbientAudioToggle compact={false} />
-
           <button
             type="button"
             onClick={openCart}
