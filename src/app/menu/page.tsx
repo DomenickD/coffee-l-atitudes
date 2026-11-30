@@ -1,33 +1,64 @@
 import React from "react";
-import { Clock, Coffee, MapPin, Phone, Utensils } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import {
+  Clock,
+  Coffee,
+  Cookie,
+  ExternalLink,
+  FileDown,
+  MapPin,
+  Phone,
+  Sparkles,
+  Sun,
+  Utensils,
+} from "lucide-react";
+import { getCafeMenuProducts } from "@/lib/square/catalog";
 import { ProductCard } from "@/components/products/ProductCard";
+import {
+  STORE_ADDRESS,
+  STORE_GOOGLE_MAPS_URL,
+  STORE_PHONE,
+  STORE_PHONE_HREF,
+} from "@/lib/square/client";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Tampa Café Menu & Local Pick-Up | Coffee Latitudes",
   description:
-    "Order handcrafted espresso drinks, Tampa Cuban coffee, single-origin pour-overs, breakfast sandwiches, and house-made NY crumb cake at 6431 E. County Line Rd., Tampa.",
+    "Order handcrafted espresso drinks, Tampa Cuban coffee, seasonal specials, breakfast sandwiches on NY bagels, pressed subs, and house-made NY crumb cake for local Tampa pick-up.",
 };
 
-export default async function MenuPage() {
-  const products = await prisma.product.findMany({
-    where: { category: { slug: "cafe-menu" } },
-    include: { category: true },
-    orderBy: { name: "asc" },
-  });
+function SectionIcon({ title }: { title: string }) {
+  const lower = title.toLowerCase();
+  if (lower.includes("special")) return <Sparkles className="h-5 w-5" />;
+  if (lower.includes("morning")) return <Sun className="h-5 w-5" />;
+  if (lower.includes("afternoon")) return <Utensils className="h-5 w-5" />;
+  if (lower.includes("dessert")) return <Cookie className="h-5 w-5" />;
+  return <Coffee className="h-5 w-5" />;
+}
 
-  const drinks = products.filter((p) => p.origin === "Coffee Bar");
-  const bites = products.filter((p) => p.origin !== "Coffee Bar");
+function sectionSubtitle(title: string): string {
+  const lower = title.toLowerCase();
+  if (lower.includes("special")) return "House Seasonal Creations";
+  if (lower.includes("morning")) return "Hot Breakfast on Imported NY Bagels";
+  if (lower.includes("afternoon")) return "Chef-Crafted Pressed Sandwiches & Subs";
+  if (lower.includes("dessert")) return "House-Baked Daily Treats";
+  return "Pulled & Brewed Fresh to Order";
+}
+
+export default async function MenuPage() {
+  const { sections } = await getCafeMenuProducts();
 
   return (
     <div className="pt-20">
       {/* Page Banner */}
-      <section id="pickup" className="bg-espresso-950 py-16 text-crema-50">
+      <section
+        id="pickup"
+        className="scroll-mt-24 bg-espresso-950 py-16 text-crema-50"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-crema-300">
-            Tampa Neighborhood Café &amp; Roastery • Pick-Up Bar
+            Tampa Neighborhood Café &amp; Roastery • Local Pick-Up Bar
           </p>
           <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl">
             Café Menu &amp; Local Pick-Up
@@ -35,74 +66,109 @@ export default async function MenuPage() {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-crema-200/85">
             House-roasted specialty espresso, authentic Tampa Cuban coffee,
             hand-poured single origins, hot breakfast sandwiches on imported NY
-            bagels, signature lunch subs, and house-baked pastries.
+            bagels, signature lunch subs, and house-baked pastries. Order ahead
+            for counter pick-up.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3 text-xs text-crema-200">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2">
+          <div className="mt-8 flex flex-wrap items-center gap-3 text-xs text-crema-200">
+            <a
+              href={STORE_GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 transition hover:border-crema-300 hover:text-white"
+            >
               <MapPin className="h-4 w-4 text-crema-300" />
-              6431 E. County Line Rd., Unit #110, Tampa, FL 33647
-            </span>
+              <span className="underline decoration-crema-400/50 underline-offset-2">
+                {STORE_ADDRESS}
+              </span>
+              <ExternalLink className="h-3 w-3 opacity-80" />
+            </a>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2">
               <Clock className="h-4 w-4 text-crema-300" />
               Mon–Fri 7am–6pm • Sat 8am–5pm • Sun 9am–5pm
             </span>
             <a
-              href="tel:+18135758000"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 transition hover:border-crema-300"
+              href={STORE_PHONE_HREF}
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 transition hover:border-crema-300 hover:text-white"
             >
               <Phone className="h-4 w-4 text-crema-300" />
-              (813) 575-8000
+              {STORE_PHONE}
+            </a>
+            <a
+              href="https://www.coffeelatitudes.com/cafe-menu"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="download-pdf-menu-link"
+              className="inline-flex items-center gap-2 rounded-full border border-crema-300/40 bg-terracotta-600/90 px-4 py-2 font-semibold text-white transition hover:bg-terracotta-500"
+            >
+              <FileDown className="h-4 w-4" />
+              Download PDF Menu
             </a>
           </div>
         </div>
       </section>
 
-      {/* Coffee & Espresso Bar */}
-      <section className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8">
-        <div className="mb-8 flex items-center gap-3">
-          <span className="rounded-xl bg-espresso-950 p-2.5 text-crema-200">
-            <Coffee className="h-5 w-5" />
-          </span>
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-canopy-700">
-              Pulled &amp; Brewed Fresh
-            </p>
-            <h2 className="font-serif text-2xl font-semibold text-espresso-950 sm:text-3xl">
-              Coffee &amp; Specialty Beverages
-            </h2>
-          </div>
-        </div>
-        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {drinks.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
-
-      {/* Morning Bites, Sandwiches & Bakery */}
-      {bites.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 pt-10 pb-20 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-center gap-3 border-t border-crema-200 pt-12">
-            <span className="rounded-xl bg-terracotta-600 p-2.5 text-crema-50">
-              <Utensils className="h-5 w-5" />
+      {/* Jump-to-Section Bar */}
+      {sections.length > 0 && (
+        <div className="sticky top-20 z-30 border-b border-crema-200 bg-crema-50/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
+            <span className="mr-1 whitespace-nowrap font-mono text-[11px] uppercase tracking-widest text-espresso-600">
+              Jump to:
             </span>
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-terracotta-600">
-                Chef-Crafted Café Fare
-              </p>
-              <h2 className="font-serif text-2xl font-semibold text-espresso-950 sm:text-3xl">
-                Morning Bites, Signature Sandwiches &amp; Bakery
-              </h2>
-            </div>
-          </div>
-          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {bites.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {sections.map((section) => (
+              <a
+                key={section.slug}
+                href={`#${section.slug}`}
+                className="whitespace-nowrap rounded-full border border-crema-300 bg-white px-4 py-1.5 text-xs font-semibold text-espresso-900 transition hover:border-espresso-950 hover:bg-espresso-950 hover:text-crema-50"
+              >
+                {section.title} ({section.items.length})
+              </a>
             ))}
           </div>
-        </section>
+        </div>
       )}
+
+      {/* Dynamic Square Café Sections */}
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="space-y-16">
+          {sections.map((section, idx) => (
+            <section
+              key={section.slug}
+              id={section.slug}
+              data-testid={`menu-section-${section.slug}`}
+              className={`scroll-mt-36 ${
+                idx > 0 ? "border-t border-crema-200 pt-14" : ""
+              }`}
+            >
+              <div className="mb-8 flex items-center gap-3">
+                <span
+                  className={`rounded-xl p-2.5 ${
+                    idx % 2 === 0
+                      ? "bg-espresso-950 text-crema-200"
+                      : "bg-terracotta-600 text-crema-50"
+                  }`}
+                >
+                  <SectionIcon title={section.title} />
+                </span>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-canopy-700">
+                    {sectionSubtitle(section.title)}
+                  </p>
+                  <h2 className="font-serif text-2xl font-semibold text-espresso-950 sm:text-3xl">
+                    {section.title}
+                  </h2>
+                </div>
+              </div>
+
+              <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+                {section.items.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

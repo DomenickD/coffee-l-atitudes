@@ -3,14 +3,20 @@ import Link from "next/link";
 import {
   Clock,
   Compass,
+  ExternalLink,
   Flame,
   Globe2,
   HeartHandshake,
   MapPin,
   Phone,
 } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { getFarmLots } from "@/lib/farm-lots";
 import { LotTrackerCard } from "@/components/traceability/LotTrackerCard";
+import {
+  STORE_GOOGLE_MAPS_URL,
+  STORE_PHONE,
+  STORE_PHONE_HREF,
+} from "@/lib/square/client";
 
 export const dynamic = "force-dynamic";
 
@@ -21,9 +27,7 @@ export const metadata = {
 };
 
 export default async function AboutPage() {
-  const farmLots = await prisma.farmLot.findMany({
-    orderBy: { cupScore: "desc" },
-  });
+  const farmLots = await getFarmLots();
 
   return (
     <div className="pt-20">
@@ -81,15 +85,23 @@ export default async function AboutPage() {
             <ul className="mt-5 space-y-4 text-sm text-espresso-800">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-terracotta-600" />
-                <span>
-                  6431 E. County Line Rd., Unit #110
-                  <br />
-                  Tampa, FL 33647
+                <a
+                  href={STORE_GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group transition hover:text-espresso-950"
+                >
+                  <span className="font-medium underline decoration-terracotta-500/50 underline-offset-2 group-hover:decoration-terracotta-600">
+                    6431 E. County Line Rd., Unit #110
+                    <br />
+                    Tampa, FL 33647
+                  </span>
+                  <ExternalLink className="ml-1 inline h-3.5 w-3.5 text-terracotta-600" />
                   <br />
                   <span className="text-xs text-espresso-600">
-                    West of Bruce B. Downs Blvd.
+                    West of Bruce B. Downs Blvd. • Open in Google Maps
                   </span>
-                </span>
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Clock className="mt-0.5 h-4 w-4 flex-shrink-0 text-canopy-700" />
@@ -104,16 +116,16 @@ export default async function AboutPage() {
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 flex-shrink-0 text-canopy-700" />
                 <a
-                  href="tel:+18135758000"
+                  href={STORE_PHONE_HREF}
                   className="font-semibold text-espresso-950 hover:text-terracotta-600"
                 >
-                  (813) 575-8000
+                  {STORE_PHONE}
                 </a>
               </li>
             </ul>
             <div className="mt-6">
               <Link
-                href="/menu"
+                href="/menu#pickup"
                 className="inline-flex w-full items-center justify-center rounded-full bg-espresso-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
               >
                 Order Local Pick-Up
@@ -195,10 +207,10 @@ export default async function AboutPage() {
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-4">
             <Link
-              href="/menu"
+              href="/menu#pickup"
               className="rounded-full bg-crema-50 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-crema-200"
             >
-              Order Café Pick-Up
+              Order Local Pick-Up
             </Link>
             <Link
               href="/shop"

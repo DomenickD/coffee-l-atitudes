@@ -6,11 +6,13 @@ import { usePathname } from "next/navigation";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/components/cart/CartContext";
 import { AmbientAudioToggle } from "@/components/audio/AmbientAudioToggle";
+import { CoffeeLatitudesLogo } from "@/components/brand/CoffeeLatitudesLogo";
 
 const NAV_LINKS = [
   { href: "/", label: "HOME" },
   { href: "/menu", label: "MENU" },
   { href: "/shop", label: "SHOP" },
+  { href: "/events", label: "EVENTS" },
   { href: "/about", label: "ABOUT" },
   { href: "/#contact", label: "CONTACT" },
 ];
@@ -18,77 +20,94 @@ const NAV_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const { itemCount, openCart } = useCart();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("");
 
-  const isHome = pathname === "/";
-
+  // Track URL hash so only CONTACT (not HOME) highlights when jumping to /#contact
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const syncHash = () => setActiveHash(window.location.hash || "");
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [pathname]);
 
-  const solidHeader = !isHome || scrolled || mobileMenuOpen;
+  // Clear hash state when navigating away from home
+  useEffect(() => {
+    if (pathname !== "/") {
+      setActiveHash("");
+    }
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Close mobile menu on Escape
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
+  function isLinkActive(href: string): boolean {
+    if (href === "/#contact") {
+      return pathname === "/" && activeHash === "#contact";
+    }
+    if (href === "/") {
+      return pathname === "/" && activeHash !== "#contact";
+    }
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        solidHeader
-          ? "border-b border-white/10 bg-espresso-950/92 shadow-lg backdrop-blur-md"
-          : "bg-transparent"
-      }`}
+      data-testid="site-header"
+      className="fixed inset-x-0 top-0 z-40 border-b border-white/15 bg-espresso-950 shadow-lg"
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Gold-Mountain-inspired white outline wordmark/logo */}
+        {/* Coffee Latitudes Yin-Yang Bean Logo & Wordmark */}
         <Link
           href="/"
+          onClick={() => setActiveHash("")}
           className="group flex items-center gap-3 text-white"
           aria-label="Coffee Latitudes Home"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/80 transition group-hover:border-crema-300">
-            <svg
-              viewBox="0 0 32 32"
-              className="h-6 w-6 stroke-current"
-              fill="none"
-              strokeWidth="1.5"
-              aria-hidden="true"
-            >
-              <circle cx="16" cy="16" r="11" />
-              <ellipse cx="16" cy="16" rx="5.5" ry="11" />
-              <path d="M5 12h22M5 20h22" />
-            </svg>
-          </span>
+          <CoffeeLatitudesLogo className="h-10 w-10 flex-shrink-0 text-crema-100 transition group-hover:text-crema-300" />
           <span className="flex flex-col leading-none">
-            <span className="font-serif text-lg font-semibold tracking-[0.16em] text-white">
+            <span className="font-serif text-base font-semibold tracking-[0.16em] text-white sm:text-lg">
               COFFEE LATITUDES
             </span>
-            <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.28em] text-crema-300/90">
+            <span className="mt-1 font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-crema-100">
               Farm-to-Cup Roastery
             </span>
           </span>
         </Link>
 
-        {/* Minimal Top Navigation */}
+        {/* Primary Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-6 lg:gap-7 md:flex"
         >
           {NAV_LINKS.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : !link.href.includes("#") && pathname.startsWith(link.href);
+            const active = isLinkActive(link.href);
 
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-xs font-semibold tracking-[0.22em] transition ${
+                aria-current={active ? "page" : undefined}
+                data-active={active ? "true" : "false"}
+                onClick={() => {
+                  if (link.href === "/#contact") {
+                    setActiveHash("#contact");
+                  } else {
+                    setActiveHash("");
+                  }
+                }}
+                className={`border-b-2 py-1 text-xs font-semibold tracking-[0.2em] transition ${
                   active
-                    ? "text-crema-300"
-                    : "text-white/85 hover:text-crema-200"
+                    ? "border-crema-300 text-crema-300"
+                    : "border-transparent text-white/90 hover:text-crema-200"
                 }`}
               >
                 {link.label}
@@ -97,16 +116,16 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Audio Toggle + Cart Button + Mobile Toggle */}
-        <div className="flex items-center gap-2.5">
+        {/* Audio Toggle + Bag Button + Mobile Hamburger */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <AmbientAudioToggle compact={false} />
 
           <button
             type="button"
             onClick={openCart}
             data-testid="cart-open-button"
-            aria-label={`Open cart (${itemCount} items)`}
-            className="relative inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md transition hover:border-crema-300 hover:bg-white/20"
+            aria-label={`Open bag (${itemCount} items)`}
+            className="relative inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-crema-300 hover:bg-white/20"
           >
             <ShoppingBag className="h-4 w-4" />
             <span className="hidden sm:inline">Bag</span>
@@ -122,7 +141,9 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="inline-flex rounded-full border border-white/25 p-2 text-white md:hidden"
+            aria-expanded={mobileMenuOpen}
+            data-testid="mobile-menu-toggle"
+            className="inline-flex rounded-full border border-white/30 bg-white/10 p-2 text-white transition hover:border-crema-300 md:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" />
@@ -137,19 +158,35 @@ export function Navbar() {
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="border-t border-white/10 bg-espresso-950 px-6 py-4 md:hidden"
+          data-testid="mobile-nav"
+          className="border-t border-white/15 bg-espresso-950 px-6 py-4 shadow-xl md:hidden"
         >
-          <div className="flex flex-col space-y-3">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 text-sm font-semibold tracking-[0.2em] text-crema-100 hover:text-crema-300"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="flex flex-col space-y-2">
+            {NAV_LINKS.map((link) => {
+              const active = isLinkActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => {
+                    if (link.href === "/#contact") {
+                      setActiveHash("#contact");
+                    } else {
+                      setActiveHash("");
+                    }
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`rounded-lg px-3 py-2 text-sm font-semibold tracking-[0.2em] transition ${
+                    active
+                      ? "bg-white/10 text-crema-300"
+                      : "text-crema-100 hover:bg-white/5 hover:text-crema-300"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
         </nav>
       )}

@@ -1,6 +1,11 @@
+export type ClockPosition = "10oclock" | "1oclock" | "4oclock" | "6oclock" | "8oclock";
+
 export interface HeroHotspot {
   id: string;
   index: number;
+  clockPosition: ClockPosition;
+  imageSrc: string;
+  imageAlt: string;
   label: string;
   shortLabel: string;
   tagline: string;
@@ -19,76 +24,96 @@ export interface HeroHotspot {
 
 export const HERO_LOOP_DURATION_SEC = 10;
 
+/**
+ * Clockwise pointing sequence matching the 5 owner photos in /public/images/:
+ * 10 o'clock (top-left) -> 1 o'clock (top-right) -> 4 o'clock (lower-right)
+ * -> 6 o'clock (bottom-center) -> 8 o'clock (lower-left)
+ */
 export const DEFAULT_HOTSPOTS: HeroHotspot[] = [
   {
     id: "order-pickup",
     index: 1,
-    label: "Order Here / Pick-Up Here",
-    shortLabel: "Pick-Up Here",
-    tagline: "Skip the line — fresh espresso & pour-overs ready at the bar",
+    clockPosition: "10oclock",
+    imageSrc: "/images/10oclock.png",
+    imageAlt: "Founder James Frank pointing upper-left to Order Local Pick-Up",
+    label: "Order Local Pick-Up",
+    shortLabel: "Order Pick-Up",
+    tagline: "Skip the line — espresso & bites ready at our Tampa bar",
     href: "/menu#pickup",
     startSec: 0.0,
     endSec: 2.0,
-    xPct: 22,
-    yPct: 34,
-    mobileXPct: 50,
-    mobileYPct: 38,
+    xPct: 18,
+    yPct: 24,
+    mobileXPct: 26,
+    mobileYPct: 22,
   },
   {
     id: "cafe-menu",
     index: 2,
+    clockPosition: "1oclock",
+    imageSrc: "/images/1oclock.png",
+    imageAlt: "Founder James Frank pointing upper-right to the Tampa Café Menu",
     label: "Café Menu",
     shortLabel: "Café Menu",
-    tagline: "Seasonal lattes, single-origin V60, & 18-hour cold brew",
+    tagline: "Cuban coffee, seasonal lattes, NY bagels & bakery treats",
     href: "/menu",
     startSec: 2.0,
     endSec: 4.0,
-    xPct: 76,
-    yPct: 30,
-    mobileXPct: 50,
-    mobileYPct: 50,
-  },
-  {
-    id: "bagged-coffee",
-    index: 3,
-    label: "Bagged Coffee",
-    shortLabel: "Bagged Coffee",
-    tagline: "Kona, Papua New Guinea & Nicaragua direct-trade micro-lots",
-    href: "/shop?category=bagged-coffee",
-    startSec: 4.0,
-    endSec: 6.0,
-    xPct: 20,
-    yPct: 62,
-    mobileXPct: 50,
-    mobileYPct: 62,
+    xPct: 82,
+    yPct: 24,
+    mobileXPct: 74,
+    mobileYPct: 22,
   },
   {
     id: "merch",
-    index: 4,
-    label: "Merch",
-    shortLabel: "Merch",
-    tagline: "Wheel-thrown stoneware, organic tees & waxed canvas gear",
+    index: 3,
+    clockPosition: "4oclock",
+    imageSrc: "/images/4oclock.png",
+    imageAlt: "Founder James Frank pointing lower-right to Merch & Brewing Gear",
+    label: "Merch & Gear",
+    shortLabel: "Merch & Gear",
+    tagline: "Chemex, Hario kettles, 15oz CL mugs & roastery apparel",
     href: "/shop?category=merch",
-    startSec: 6.0,
-    endSec: 8.0,
-    xPct: 78,
-    yPct: 60,
-    mobileXPct: 50,
-    mobileYPct: 74,
+    startSec: 4.0,
+    endSec: 6.0,
+    xPct: 83,
+    yPct: 72,
+    mobileXPct: 74,
+    mobileYPct: 72,
   },
   {
     id: "learn-about-us",
-    index: 5,
+    index: 4,
+    clockPosition: "6oclock",
+    imageSrc: "/images/6oclock.png",
+    imageAlt: "Founder James Frank pointing down to Learn About Us",
     label: "Learn About Us",
-    shortLabel: "Learn About Us",
-    tagline: "Trace every harvest back to the latitude & family farm",
+    shortLabel: "About Us",
+    tagline: "30+ years of Tampa craftsmanship & Bean Belt traceability",
     href: "/about",
+    startSec: 6.0,
+    endSec: 8.0,
+    xPct: 50,
+    yPct: 90,
+    mobileXPct: 50,
+    mobileYPct: 88,
+  },
+  {
+    id: "bagged-coffee",
+    index: 5,
+    clockPosition: "8oclock",
+    imageSrc: "/images/8%20oclock.png",
+    imageAlt: "Founder James Frank pointing lower-left to Bagged Coffee",
+    label: "Bagged Coffee",
+    shortLabel: "Bagged Coffee",
+    tagline: "Small-batch single origins, blends, decaf & subscriptions",
+    href: "/shop?category=bagged-coffee",
     startSec: 8.0,
     endSec: 10.0,
-    xPct: 50,
-    yPct: 78,
-    mobileXPct: 50,
-    mobileYPct: 86,
+    xPct: 17,
+    yPct: 72,
+    mobileXPct: 26,
+    mobileYPct: 72,
   },
 ];
 

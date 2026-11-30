@@ -1,0 +1,1752 @@
+{
+  "metadata": {
+    "source": "square-catalog-fixture",
+    "squareVersion": "2026-01-22",
+    "locationId": "L_TAMPA_COUNTY_LINE_110",
+    "locationName": "Coffee Latitudes — Tampa Roastery & Café",
+    "updatedAt": "2026-11-30T10:00:00Z"
+  },
+  "objects": [
+    {
+      "type": "CATEGORY",
+      "id": "CAT_BAG_COFFEE",
+      "category_data": { "name": "Bag Coffee" }
+    },
+    {
+      "type": "CATEGORY",
+      "id": "CAT_MERCH",
+      "category_data": { "name": "Merchandise" }
+    },
+    {
+      "type": "CATEGORY",
+      "id": "CAT_SUBSCRIPTIONS",
+      "category_data": { "name": "Subscriptions & Samplers" }
+    },
+    {
+      "type": "CATEGORY",
+      "id": "CAT_LIGHT_ROAST",
+      "category_data": { "name": "Light Roast" }
+    },
+    {
+      "type": "CATEGORY",
+      "id": "CAT_MEDIUM_ROAST",
+      "category_data": { "name": "Medium Roast" }
+    },
+    {
+      "type": "CATEGORY",
+      "id": "CAT_DARK_ROAST",
+      "category_data": { "name": "Dark Roast" }
+    },
+    {
+      "type": "CATEGORY",
+      "id": "CAT_CAFE_BEVERAGES",
+      "category_data": { "name": "Coffee & Tea Beverages" }
+    },
+    {
+      "type": "CATEGORY",
+      "id": "CAT_CAFE_SPECIALS",
+      "category_data": { "name": "Cafe-Specials" }
+    },
+    {
+      "type": "CATEGORY",
+      "id": "CAT_MORNING_BITES",
+      "category_data": { "name": "Morning Bites" }
+    },
+    {
+      "type": "CATEGORY",
+      "id": "CAT_AFTERNOON_BITES",
+      "category_data": { "name": "Afternoon Bites" }
+    },
+    {
+      "type": "CATEGORY",
+      "id": "CAT_DESSERTS",
+      "category_data": { "name": "Desserts" }
+    },
+    {
+      "type": "MODIFIER_LIST",
+      "id": "MOD_LIST_GRIND",
+      "modifier_list_data": {
+        "name": "Grind Size",
+        "selection_type": "SINGLE",
+        "modifiers": [
+          {
+            "type": "MODIFIER",
+            "id": "MOD_GRIND_WHOLE",
+            "modifier_data": {
+              "name": "Whole Bean",
+              "price_money": { "amount": 0, "currency": "USD" },
+              "ordinal": 0
+            }
+          },
+          {
+            "type": "MODIFIER",
+            "id": "MOD_GRIND_COARSE",
+            "modifier_data": {
+              "name": "Coarse (French Press)",
+              "price_money": { "amount": 0, "currency": "USD" },
+              "ordinal": 1
+            }
+          },
+          {
+            "type": "MODIFIER",
+            "id": "MOD_GRIND_MEDIUM",
+            "modifier_data": {
+              "name": "Medium (Drip)",
+              "price_money": { "amount": 0, "currency": "USD" },
+              "ordinal": 2
+            }
+          },
+          {
+            "type": "MODIFIER",
+            "id": "MOD_GRIND_FINE",
+            "modifier_data": {
+              "name": "Fine (Espresso)",
+              "price_money": { "amount": 0, "currency": "USD" },
+              "ordinal": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "MODIFIER_LIST",
+      "id": "MOD_LIST_MILK",
+      "modifier_list_data": {
+        "name": "Milk Preference",
+        "selection_type": "SINGLE",
+        "modifiers": [
+          {
+            "type": "MODIFIER",
+            "id": "MOD_MILK_WHOLE",
+            "modifier_data": {
+              "name": "Organic Whole Milk",
+              "price_money": { "amount": 0, "currency": "USD" },
+              "ordinal": 0
+            }
+          },
+          {
+            "type": "MODIFIER",
+            "id": "MOD_MILK_OAT",
+            "modifier_data": {
+              "name": "Oat Milk",
+              "price_money": { "amount": 75, "currency": "USD" },
+              "ordinal": 1
+            }
+          },
+          {
+            "type": "MODIFIER",
+            "id": "MOD_MILK_ALMOND",
+            "modifier_data": {
+              "name": "Almond Milk",
+              "price_money": { "amount": 75, "currency": "USD" },
+              "ordinal": 2
+            }
+          }
+        ]
+      }
+    },
+    { "type": "IMAGE", "id": "IMG_ELJEFE", "image_data": { "name": "El-Jefe Espresso", "url": "/images/bag-eljefe.svg" } },
+    { "type": "IMAGE", "id": "IMG_FLOWERPOWER", "image_data": { "name": "Flower Power Blend", "url": "/images/bag-flowerpower.svg" } },
+    { "type": "IMAGE", "id": "IMG_ETHIOPIA", "image_data": { "name": "Ethiopia Sidamo-Guji", "url": "/images/bag-ethiopia.svg" } },
+    { "type": "IMAGE", "id": "IMG_NICARAGUA", "image_data": { "name": "Nicaragua Jinotega Honey", "url": "/images/bag-nicaragua.svg" } },
+    { "type": "IMAGE", "id": "IMG_PNG", "image_data": { "name": "Papua New Guinea Highlands", "url": "/images/bag-png.svg" } },
+    { "type": "IMAGE", "id": "IMG_KONA", "image_data": { "name": "Kona Volcanic Reserve", "url": "/images/bag-kona.svg" } },
+    { "type": "IMAGE", "id": "IMG_COSTARICA", "image_data": { "name": "Costa Rica Tarrazu", "url": "/images/bag-costarica.svg" } },
+    { "type": "IMAGE", "id": "IMG_HONDURAS", "image_data": { "name": "Honduras After Dark", "url": "/images/bag-honduras.svg" } },
+    { "type": "IMAGE", "id": "IMG_DECAF", "image_data": { "name": "Peruvian Decaf", "url": "/images/bag-decaf.svg" } },
+    { "type": "IMAGE", "id": "IMG_SUBSCRIPTION", "image_data": { "name": "Subscription Box", "url": "/images/bag-subscription.svg" } },
+    { "type": "IMAGE", "id": "IMG_MUG", "image_data": { "name": "15oz CL Logo Mug", "url": "/images/merch-mug.svg" } },
+    { "type": "IMAGE", "id": "IMG_KETTLE", "image_data": { "name": "Hario Buono Kettle", "url": "/images/merch-kettle.svg" } },
+    { "type": "IMAGE", "id": "IMG_CHEMEX", "image_data": { "name": "Chemex Brewer", "url": "/images/merch-chemex.svg" } },
+    { "type": "IMAGE", "id": "IMG_FRENCHPRESS", "image_data": { "name": "French Press", "url": "/images/merch-frenchpress.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAP", "image_data": { "name": "Coffee Latitudes Cap", "url": "/images/merch-cap.svg" } },
+    { "type": "IMAGE", "id": "IMG_TEE", "image_data": { "name": "Coffee Latitudes Tee", "url": "/images/merch-tee.svg" } },
+    { "type": "IMAGE", "id": "IMG_TOTE", "image_data": { "name": "Roastery Canvas Tote", "url": "/images/merch-tote.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAFE_CORTADO", "image_data": { "name": "Cortado", "url": "/images/cafe-cortado.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAFE_AMERICANO", "image_data": { "name": "Americano", "url": "/images/cafe-americano.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAFE_CUBAN", "image_data": { "name": "Tampa Cuban Coffee", "url": "/images/cafe-cuban.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAFE_POUROVER", "image_data": { "name": "Pour-Over", "url": "/images/cafe-pourover.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAFE_COLDBREW", "image_data": { "name": "Cold Brew", "url": "/images/cafe-coldbrew.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAFE_LATTE", "image_data": { "name": "Latte", "url": "/images/cafe-latte.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAFE_DELUXE", "image_data": { "name": "Deluxe Breakfast Sandwich", "url": "/images/cafe-deluxe.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAFE_GIACOMO", "image_data": { "name": "The Giacomo Sub", "url": "/images/cafe-giacomo.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAFE_TURKEY", "image_data": { "name": "Turkey Do Sandwich", "url": "/images/cafe-turkey.svg" } },
+    { "type": "IMAGE", "id": "IMG_CAFE_CRUMBCAKE", "image_data": { "name": "NY Crumb Cake", "url": "/images/cafe-crumbcake.svg" } },
+
+    {
+      "type": "ITEM",
+      "id": "ITEM_EL_JEFE_ESPRESSO",
+      "custom_attribute_values": {
+        "origin": { "string_value": "House Espresso Blend" },
+        "tasting_notes": { "string_value": "Dark Chocolate, Molasses, Heavy Crema" },
+        "badge": { "string_value": "Best Seller" },
+        "featured": { "boolean_value": true }
+      },
+      "item_data": {
+        "name": "El-Jefe Espresso",
+        "description": "Our flagship dark-roasted espresso blend. Rich, full-bodied, and deeply satisfying with velvety crema and lingering dark chocolate notes. Pulls effortlessly as espresso or brews bold in drip.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_DARK_ROAST" }],
+        "image_ids": ["IMG_ELJEFE"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_EL_JEFE_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_EL_JEFE_ESPRESSO",
+              "name": "12oz Bag",
+              "sku": "CL-ELJEFE-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2100, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_EL_JEFE_5LB",
+            "item_variation_data": {
+              "item_id": "ITEM_EL_JEFE_ESPRESSO",
+              "name": "5lb Roaster Bag",
+              "sku": "CL-ELJEFE-5LB",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 12000, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_FLOWER_POWER",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Specialty Blend" },
+        "tasting_notes": { "string_value": "Jasmine, Honeycrisp, Sweet Citrus" },
+        "badge": { "string_value": "Light Roast Favorite" },
+        "featured": { "boolean_value": true }
+      },
+      "item_data": {
+        "name": "Flower Power Blend",
+        "description": "Delicately roasted to celebrate bright aromatics, jasmine blossom sweetness, and crisp citrus clarity in every pour-over or morning cup.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_LIGHT_ROAST" }],
+        "image_ids": ["IMG_FLOWERPOWER"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_FLOWER_POWER_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_FLOWER_POWER",
+              "name": "12oz Bag",
+              "sku": "CL-FLOWER-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2100, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_FLOWER_POWER_5LB",
+            "item_variation_data": {
+              "item_id": "ITEM_FLOWER_POWER",
+              "name": "5lb Roaster Bag",
+              "sku": "CL-FLOWER-5LB",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 12000, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_ETHIOPIA_SIDAMO",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Sidamo-Guji, Ethiopia (6.0° N)" },
+        "tasting_notes": { "string_value": "Wild Blueberry, Bergamot, Cane Sugar" },
+        "badge": { "string_value": "Single Origin" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Ethiopia Sidamo-Guji",
+        "description": "Juicy blueberry sweetness meets bright bergamot tea notes in this lightly roasted Ethiopian highland heirloom micro-lot.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_LIGHT_ROAST" }],
+        "image_ids": ["IMG_ETHIOPIA"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_ETHIOPIA_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_ETHIOPIA_SIDAMO",
+              "name": "12oz Bag",
+              "sku": "CL-ETH-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2200, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_ETHIOPIA_5LB",
+            "item_variation_data": {
+              "item_id": "ITEM_ETHIOPIA_SIDAMO",
+              "name": "5lb Roaster Bag",
+              "sku": "CL-ETH-5LB",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 12000, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_NICARAGUA_JINOTEGA",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Jinotega, Nicaragua (13.1° N)" },
+        "tasting_notes": { "string_value": "Black Cherry, Roasted Hazelnut, Panela" },
+        "badge": { "string_value": "Roaster's Pick" },
+        "featured": { "boolean_value": true }
+      },
+      "item_data": {
+        "name": "Nicaragua Jinotega Honey",
+        "description": "Our signature crowd-pleaser and café favorite. Honey-processed in Jinotega's cloud forest for velvety body, black cherry sweetness, and toasted hazelnut depth.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_MEDIUM_ROAST" }],
+        "image_ids": ["IMG_NICARAGUA"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_NICARAGUA_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_NICARAGUA_JINOTEGA",
+              "name": "12oz Bag",
+              "sku": "CL-NIC-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2100, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_NICARAGUA_5LB",
+            "item_variation_data": {
+              "item_id": "ITEM_NICARAGUA_JINOTEGA",
+              "name": "5lb Roaster Bag",
+              "sku": "CL-NIC-5LB",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 12000, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_PNG_HIGHLANDS",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Western Highlands, PNG (5.8° S)" },
+        "tasting_notes": { "string_value": "Blood Orange, Wildflower Honey, Cardamom" },
+        "badge": { "string_value": "Direct Trade" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Papua New Guinea Highlands",
+        "description": "Vibrant blood orange sweetness balanced by warm cardamom spice and a lush cocoa finish. Triple-washed in crystal highland spring water.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_MEDIUM_ROAST" }],
+        "image_ids": ["IMG_PNG"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_PNG_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_PNG_HIGHLANDS",
+              "name": "12oz Bag",
+              "sku": "CL-PNG-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2200, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_KONA_RESERVE",
+      "custom_attribute_values": {
+        "origin": { "string_value": "North Kona, Hawaii (19.6° N)" },
+        "tasting_notes": { "string_value": "Macadamia Praline, Brown Butter, Meyer Lemon" },
+        "badge": { "string_value": "100% Estate Kona" },
+        "featured": { "boolean_value": true }
+      },
+      "item_data": {
+        "name": "Kona Volcanic Reserve",
+        "description": "Lush, aromatic, and impossibly smooth 100% Estate North Kona Typica. Roasted gently in small batches to honor the volcanic terroir of Holualoa's sunny morning slopes.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_LIGHT_ROAST" }],
+        "image_ids": ["IMG_KONA"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_KONA_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_KONA_RESERVE",
+              "name": "12oz Bag",
+              "sku": "CL-KONA-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 3700, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_YEMEN_MOCHA",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Bani Mattar, Yemen (15.2° N)" },
+        "tasting_notes": { "string_value": "Dried Fig, Dark Cocoa, Warm Clove" },
+        "badge": { "string_value": "Rare Micro-Lot" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Yemen Mocha Mattari",
+        "description": "Wild, winey, and deeply aromatic heirloom beans sun-dried on terraced stone roofs in the highlands of Yemen. Complex dried fruit and spiced cocoa finish.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_MEDIUM_ROAST" }],
+        "image_ids": ["IMG_ETHIOPIA"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_YEMEN_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_YEMEN_MOCHA",
+              "name": "12oz Bag",
+              "sku": "CL-YEM-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 3400, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_GUATEMALA_HUEHUE",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Huehuetenango, Guatemala (15.3° N)" },
+        "tasting_notes": { "string_value": "Milk Chocolate, Crisp Apple, Toffee" },
+        "badge": { "string_value": "Single Origin" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Guatemala Huehuetenango",
+        "description": "High-altitude washed Caturra and Bourbon grown in non-volcanic limestone soil. Sweet toffee body with clean apple acidity and cocoa richness.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_MEDIUM_ROAST" }],
+        "image_ids": ["IMG_NICARAGUA"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_GUATEMALA_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_GUATEMALA_HUEHUE",
+              "name": "12oz Bag",
+              "sku": "CL-GUA-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2150, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_GUATEMALA_5LB",
+            "item_variation_data": {
+              "item_id": "ITEM_GUATEMALA_HUEHUE",
+              "name": "5lb Roaster Bag",
+              "sku": "CL-GUA-5LB",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 12000, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_COSTARICA_DARK",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Tarrazú, Costa Rica (9.6° N)" },
+        "tasting_notes": { "string_value": "Bittersweet Cacao, Caramel, Toasted Oak" },
+        "badge": { "string_value": "Dark Roast" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Costa Rica Tarrazú \"Dark\"",
+        "description": "High-elevation Tarrazú roasted rich and smoky-sweet. Deep caramelized sweetness with bold bittersweet cacao and a smooth, low-acidity finish.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_DARK_ROAST" }],
+        "image_ids": ["IMG_COSTARICA"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CR_DARK_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_COSTARICA_DARK",
+              "name": "12oz Bag",
+              "sku": "CL-CRD-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2100, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CR_DARK_5LB",
+            "item_variation_data": {
+              "item_id": "ITEM_COSTARICA_DARK",
+              "name": "5lb Roaster Bag",
+              "sku": "CL-CRD-5LB",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 12000, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_COSTARICA_MEDIUM",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Tarrazú, Costa Rica (9.6° N)" },
+        "tasting_notes": { "string_value": "Honey, Citrus Zest, Almond" },
+        "badge": { "string_value": "Balanced Classic" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Costa Rica Tarrazú \"Medium\"",
+        "description": "Crisp, clean, and bright Tarrazú single origin roasted to a classic medium profile with golden honey sweetness and toasted almond finish.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_MEDIUM_ROAST" }],
+        "image_ids": ["IMG_COSTARICA"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CR_MED_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_COSTARICA_MEDIUM",
+              "name": "12oz Bag",
+              "sku": "CL-CRM-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2100, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_HONDURAS_DARK",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Marcala, Honduras (14.8° N)" },
+        "tasting_notes": { "string_value": "Baker's Chocolate, Smoky Spice, Full Body" },
+        "badge": { "string_value": "Fair-Trade Organic" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Honduras After Dark \"FTO\"",
+        "description": "Certified Fair-Trade Organic Honduran beans taken to a rich dark sheen for campfire warmth, baker's chocolate, and heavy syrupy body.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_DARK_ROAST" }],
+        "image_ids": ["IMG_HONDURAS"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_HONDURAS_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_HONDURAS_DARK",
+              "name": "12oz Bag",
+              "sku": "CL-HON-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2100, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_UGANDA_BUGISU",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Mt. Elgon, Uganda (1.1° N)" },
+        "tasting_notes": { "string_value": "Blackberry, Dark Cocoa, Brown Sugar" },
+        "badge": { "string_value": "Single Origin" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Uganda Bugisu AA",
+        "description": "Grown on the fertile volcanic slopes of Mount Elgon. Lush blackberry fruit notes layered over rich dark cocoa and velvet body.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_MEDIUM_ROAST" }],
+        "image_ids": ["IMG_PNG"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_UGANDA_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_UGANDA_BUGISU",
+              "name": "12oz Bag",
+              "sku": "CL-UGA-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2250, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_FLORES_BAJAWA",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Flores, Indonesia (8.8° S)" },
+        "tasting_notes": { "string_value": "Sweet Tobacco, Cedar, Dark Chocolate" },
+        "badge": { "string_value": "Seasonal Lot" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Flores Bajawa Volcanic",
+        "description": "Wet-hulled Indonesian highland lot with earthy spice, sweet pipe tobacco, and syrupy dark chocolate depth. Next roast batch arriving soon.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_DARK_ROAST" }],
+        "image_ids": ["IMG_HONDURAS"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_FLORES_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_FLORES_BAJAWA",
+              "name": "12oz Bag",
+              "sku": "CL-FLO-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2300, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_SIGNATURE_CONNOISSEUR",
+      "custom_attribute_values": {
+        "origin": { "string_value": "House Reserve Blend" },
+        "tasting_notes": { "string_value": "Caramel, Roasted Walnut, Silky Finish" },
+        "badge": { "string_value": "House Blend" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Signature Connoisseur Blend",
+        "description": "James's signature all-day house blend marrying washed Central American sweetness with full-bodied island richness.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_MEDIUM_ROAST" }],
+        "image_ids": ["IMG_ELJEFE"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CONNOISSEUR_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_SIGNATURE_CONNOISSEUR",
+              "name": "12oz Bag",
+              "sku": "CL-CON-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2100, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CONNOISSEUR_5LB",
+            "item_variation_data": {
+              "item_id": "ITEM_SIGNATURE_CONNOISSEUR",
+              "name": "5lb Roaster Bag",
+              "sku": "CL-CON-5LB",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 12000, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_PERUVIAN_DECAF",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Cajamarca, Peru (7.1° S)" },
+        "tasting_notes": { "string_value": "Milk Chocolate, Roasted Almond, Brown Sugar" },
+        "badge": { "string_value": "Swiss Water Decaf" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Peruvian Decaf",
+        "description": "Chemical-free decaf with full specialty flavor. All the comforting milk chocolate, almond, and brown sugar sweetness of Peruvian highland coffee—minus the caffeine.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_MEDIUM_ROAST" }],
+        "image_ids": ["IMG_DECAF"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_PERU_DECAF_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_PERUVIAN_DECAF",
+              "name": "12oz Bag",
+              "sku": "CL-PDEC-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2100, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_NICARAGUA_DECAF",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Jinotega, Nicaragua (13.1° N)" },
+        "tasting_notes": { "string_value": "Toasted Hazelnut, Cocoa, Smooth Finish" },
+        "badge": { "string_value": "Decaf Elixir" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Nicaragua Decaf Elixir",
+        "description": "Mountain-water decaffeinated Jinotega lot roasted to a smooth medium-dark profile—velvety evening espresso or pour-over without the jitters.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_DARK_ROAST" }],
+        "image_ids": ["IMG_DECAF"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_NIC_DECAF_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_NICARAGUA_DECAF",
+              "name": "12oz Bag",
+              "sku": "CL-NDEC-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2200, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+
+    {
+      "type": "ITEM",
+      "id": "ITEM_SUB_MONTHLY_BOX",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Roaster's Curated Subscription" },
+        "tasting_notes": { "string_value": "2 × 12oz Fresh Bags, Biweekly or Monthly, Free Shipping Eligible" },
+        "badge": { "string_value": "Subscription" },
+        "featured": { "boolean_value": true }
+      },
+      "item_data": {
+        "name": "Roaster's Choice Subscription Box",
+        "description": "Never run out of freshly roasted coffee again. Receive two curated 12oz bags of James's seasonal single origins and signature blends on your chosen schedule.",
+        "categories": [{ "id": "CAT_SUBSCRIPTIONS" }],
+        "image_ids": ["IMG_SUBSCRIPTION"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_SUB_MONTHLY",
+            "item_variation_data": {
+              "item_id": "ITEM_SUB_MONTHLY_BOX",
+              "name": "Monthly Delivery (2 × 12oz)",
+              "sku": "CL-SUB-MO",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 4100, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_SUB_BIWEEKLY",
+            "item_variation_data": {
+              "item_id": "ITEM_SUB_MONTHLY_BOX",
+              "name": "Biweekly Delivery (2 × 12oz)",
+              "sku": "CL-SUB-BW",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 3900, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_SAMPLER_FLIGHT",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Bean Belt Tasting Flight" },
+        "tasting_notes": { "string_value": "Light, Medium & Dark, 3 × 8oz Bags, Gift Ready" },
+        "badge": { "string_value": "Sampler Box" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Coffee Belt 3-Origin Sampler Box",
+        "description": "Taste your way across the Coffee Belt with three 8oz bags spanning our bright Light, silky Medium, and bold Dark roasts—ideal for discovering your daily favorite.",
+        "categories": [{ "id": "CAT_SUBSCRIPTIONS" }],
+        "image_ids": ["IMG_SUBSCRIPTION"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_SAMPLER_3X8",
+            "item_variation_data": {
+              "item_id": "ITEM_SAMPLER_FLIGHT",
+              "name": "3 × 8oz Tasting Box",
+              "sku": "CL-SAMP-3X8",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 4500, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_HOLIDAY_GIFT_BOX",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Seasonal Roastery Box" },
+        "tasting_notes": { "string_value": "2 × 12oz Reserve Bags, 15oz CL Mug, Gift Boxed" },
+        "badge": { "string_value": "Limited Holiday Box" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Holiday Roastery Gift Box",
+        "description": "Our festive gift box pairing two 12oz bags of Coffee Latitudes small-batch roasts with our signature 15oz ceramic logo mug.",
+        "categories": [{ "id": "CAT_SUBSCRIPTIONS" }],
+        "image_ids": ["IMG_SUBSCRIPTION", "IMG_MUG"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_HOLIDAY_BOX",
+            "item_variation_data": {
+              "item_id": "ITEM_HOLIDAY_GIFT_BOX",
+              "name": "Complete Gift Set",
+              "sku": "CL-HOL-BOX",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 5800, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+
+    {
+      "type": "ITEM",
+      "id": "ITEM_MERCH_MUG",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Coffee Latitudes Merch" },
+        "tasting_notes": { "string_value": "15oz Capacity, Dishwasher Safe, Heavy Ceramic" },
+        "badge": { "string_value": "Shop Favorite" },
+        "featured": { "boolean_value": true }
+      },
+      "item_data": {
+        "name": "15oz CL Logo Mug",
+        "description": "Our signature 15oz heavy-wall ceramic roastery mug featuring the Coffee Latitudes yin-yang bean mark—generous enough for morning pour-overs and lattes alike.",
+        "categories": [{ "id": "CAT_MERCH" }],
+        "image_ids": ["IMG_MUG"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_MUG_15OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_MERCH_MUG",
+              "name": "15oz Classic Ceramic",
+              "sku": "CL-MUG-15",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 1499, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_HARIO_KETTLE",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Hario Brewing Equipment" },
+        "tasting_notes": { "string_value": "1200ml Stainless, Gooseneck Spout, Induction Safe" },
+        "badge": { "string_value": "Brewing Gear" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Hario Buono Drip Kettle (1200ml)",
+        "description": "The barista benchmark for slow, controlled pour-over extraction. Stovetop-ready stainless steel with balanced ergonomic handle.",
+        "categories": [{ "id": "CAT_MERCH" }],
+        "image_ids": ["IMG_KETTLE"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_HARIO_1200",
+            "item_variation_data": {
+              "item_id": "ITEM_HARIO_KETTLE",
+              "name": "1200ml Stainless",
+              "sku": "CL-HARIO-1200",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 3500, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_CHEMEX_BREWER",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Pour-Over Equipment" },
+        "tasting_notes": { "string_value": "6-Cup Carafe, Wood Collar, Borosilicate Glass" },
+        "badge": { "string_value": "Brewing Gear" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Chemex Pour-Over Brewer",
+        "description": "Brew crystal-clear, sediment-free specialty coffee at home with the timeless wood-collar Chemex hourglass carafe.",
+        "categories": [{ "id": "CAT_MERCH" }],
+        "image_ids": ["IMG_CHEMEX"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CHEMEX_6CUP",
+            "item_variation_data": {
+              "item_id": "ITEM_CHEMEX_BREWER",
+              "name": "6-Cup Classic",
+              "sku": "CL-CHEMEX-6",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 4995, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_FRENCH_PRESS",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Home Brewing" },
+        "tasting_notes": { "string_value": "Heat-Resistant Glass, Stainless Plunger, Full Immersion" },
+        "badge": { "string_value": "Brewing Gear" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "French Press Brewer",
+        "description": "Heat-resistant borosilicate press with fine stainless-steel mesh plunger—ideal for dark roasts and coarse-ground single origins.",
+        "categories": [{ "id": "CAT_MERCH" }],
+        "image_ids": ["IMG_FRENCHPRESS"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_FP_800ML",
+            "item_variation_data": {
+              "item_id": "ITEM_FRENCH_PRESS",
+              "name": "800ml (4 Cups)",
+              "sku": "CL-FP-800",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2499, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_FP_350ML",
+            "item_variation_data": {
+              "item_id": "ITEM_FRENCH_PRESS",
+              "name": "350ml Solo",
+              "sku": "CL-FP-350",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 1899, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_FLEX_CAP",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Coffee Latitudes Apparel" },
+        "tasting_notes": { "string_value": "Flex-Fit Stretch, Embroidered Emblem, Breathable" },
+        "badge": { "string_value": "Apparel" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Flex-Fit Coffee Latitudes Cap",
+        "description": "Structured stretch-fit ball cap embroidered with the Coffee Latitudes bean mark—built for Tampa sunshine and morning coffee runs.",
+        "categories": [{ "id": "CAT_MERCH" }],
+        "image_ids": ["IMG_CAP"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CAP_SM",
+            "item_variation_data": {
+              "item_id": "ITEM_FLEX_CAP",
+              "name": "S/M",
+              "sku": "CL-CAP-SM",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2400, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CAP_LXL",
+            "item_variation_data": {
+              "item_id": "ITEM_FLEX_CAP",
+              "name": "L/XL",
+              "sku": "CL-CAP-LXL",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2400, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_LOGO_TEE",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Coffee Latitudes Apparel" },
+        "tasting_notes": { "string_value": "Ring-Spun Cotton, Pre-Shrunk, Relaxed Fit" },
+        "badge": { "string_value": "Apparel" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Coffee Latitudes Logo Tee",
+        "description": "Soft ring-spun cotton roastery t-shirt with minimalist Coffee Latitudes chest mark in espresso charcoal.",
+        "categories": [{ "id": "CAT_MERCH" }],
+        "image_ids": ["IMG_TEE"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_TEE_M",
+            "item_variation_data": {
+              "item_id": "ITEM_LOGO_TEE",
+              "name": "Medium",
+              "sku": "CL-TEE-M",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2499, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_TEE_L",
+            "item_variation_data": {
+              "item_id": "ITEM_LOGO_TEE",
+              "name": "Large",
+              "sku": "CL-TEE-L",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2499, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_TEE_XL",
+            "item_variation_data": {
+              "item_id": "ITEM_LOGO_TEE",
+              "name": "XL",
+              "sku": "CL-TEE-XL",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2499, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_CANVAS_TOTE",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Coffee Latitudes Gear" },
+        "tasting_notes": { "string_value": "16oz Waxed Canvas, Interior Pocket, Reinforced Straps" },
+        "badge": { "string_value": "Roastery Gear" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Roastery Waxed Canvas Tote",
+        "description": "Heavy 16oz duck canvas tote with brick-red stitched handles and an interior pocket sized for two 12oz coffee bags.",
+        "categories": [{ "id": "CAT_MERCH" }],
+        "image_ids": ["IMG_TOTE"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_TOTE_STD",
+            "item_variation_data": {
+              "item_id": "ITEM_CANVAS_TOTE",
+              "name": "Standard",
+              "sku": "CL-TOTE-STD",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2600, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_JURA_MACHINE",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Swiss Espresso Machine" },
+        "tasting_notes": { "string_value": "Bean-to-Cup, Built-in Grinder, One-Touch Cappuccino" },
+        "badge": { "string_value": "Pro Home Bar" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Jura E8 Automatic Espresso Machine",
+        "description": "Swiss-engineered bean-to-cup automatic espresso center with Professional Aroma Grinder and fine-foam milk system—the ultimate home espresso upgrade.",
+        "categories": [{ "id": "CAT_MERCH" }],
+        "image_ids": ["IMG_KETTLE"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_JURA_E8",
+            "item_variation_data": {
+              "item_id": "ITEM_JURA_MACHINE",
+              "name": "Piano Black",
+              "sku": "CL-JURA-E8",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 249900, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+
+    {
+      "type": "ITEM",
+      "id": "ITEM_CAFE_CORTADO",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Coffee Bar" },
+        "tasting_notes": { "string_value": "Caramelized Sugar, Dark Chocolate, Velvety Milk" },
+        "badge": { "string_value": "Barista Favorite" },
+        "featured": { "boolean_value": true }
+      },
+      "item_data": {
+        "name": "Latitude Signature Cortado",
+        "description": "Double ristretto pulled with our house-roasted El-Jefe espresso and balanced 1:1 with lightly textured steamed milk.",
+        "categories": [{ "id": "CAT_CAFE_BEVERAGES" }],
+        "image_ids": ["IMG_CAFE_CORTADO"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_MILK", "min_selected_modifiers": 0, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CORTADO_CLASSIC",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_CORTADO",
+              "name": "4.5oz Classic",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 475, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CORTADO_DOUBLE",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_CORTADO",
+              "name": "6oz Double",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 550, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_CAFE_AMERICANO",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Coffee Bar" },
+        "tasting_notes": { "string_value": "Dark Cacao, Toasted Nut, Clean Finish" },
+        "badge": { "string_value": "Café Classic" }
+      },
+      "item_data": {
+        "name": "Freshly Pulled Americano",
+        "description": "Rich, smooth, and aromatic—crafted with our signature dark-roasted El-Jefe espresso over hot or iced filtered water.",
+        "categories": [{ "id": "CAT_CAFE_BEVERAGES" }],
+        "image_ids": ["IMG_CAFE_AMERICANO"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_AMERICANO_SM",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_AMERICANO",
+              "name": "Small (12oz)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 425, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_AMERICANO_LG",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_AMERICANO",
+              "name": "Large (16oz)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 525, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_AMERICANO_ICED",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_AMERICANO",
+              "name": "Iced (16oz)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 525, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_CAFE_CUBAN",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Coffee Bar" },
+        "tasting_notes": { "string_value": "Caramel Espuma, Rich Espresso, Silky Milk" },
+        "badge": { "string_value": "Tampa Local" }
+      },
+      "item_data": {
+        "name": "Tampa Cuban Coffee",
+        "description": "A Tampa neighborhood staple—bold house-roasted espresso whipped with raw cane sugar into golden espuma, served as cortadito, café con leche, or colada.",
+        "categories": [{ "id": "CAT_CAFE_BEVERAGES" }],
+        "image_ids": ["IMG_CAFE_CUBAN"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CUBAN_CORTADITO",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_CUBAN",
+              "name": "Cortadito",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 450, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CUBAN_CON_LECHE",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_CUBAN",
+              "name": "Café con Leche (12oz)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 550, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CUBAN_COLADA",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_CUBAN",
+              "name": "Colada to Share",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 650, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_CAFE_POUROVER",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Single-Origin Bar" },
+        "tasting_notes": { "string_value": "Macadamia, Meyer Lemon, Brown Butter" },
+        "badge": { "string_value": "Micro-Lot Pour" }
+      },
+      "item_data": {
+        "name": "Kona Single-Origin Pour-Over",
+        "description": "Showcasing our Holualoa volcanic reserve hand-poured to order through V60 paper for crystalline clarity and sweet macadamia warmth.",
+        "categories": [{ "id": "CAT_CAFE_BEVERAGES" }],
+        "image_ids": ["IMG_CAFE_POUROVER"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_POUROVER_12",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_POUROVER",
+              "name": "12oz Hot",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 650, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_POUROVER_ICED",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_POUROVER",
+              "name": "16oz Iced Flash-Brew",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 700, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_CAFE_COLDBREW",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Cold Bar" },
+        "tasting_notes": { "string_value": "Blood Orange, Cacao, Raw Honey" },
+        "badge": { "string_value": "18-Hr Steep" }
+      },
+      "item_data": {
+        "name": "Cloud-Forest Cold Brew",
+        "description": "Steeped cold for 18 hours in triple-filtered water over highland beans for syrupy body, bright citrus aroma, and zero bitterness.",
+        "categories": [{ "id": "CAT_CAFE_BEVERAGES" }],
+        "image_ids": ["IMG_CAFE_COLDBREW"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CB_12",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_COLDBREW",
+              "name": "Small (12oz)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 495, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CB_16",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_COLDBREW",
+              "name": "Large (16oz)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 575, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_CAFE_TEA",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Artisan Tea Bar" },
+        "tasting_notes": { "string_value": "Earl Grey, Chamomile Mint, Matcha Green" },
+        "badge": { "string_value": "Loose-Leaf" }
+      },
+      "item_data": {
+        "name": "Artisan Loose-Leaf Tea",
+        "description": "Whole-leaf organic teas steeped to exact temperature—choose from Bergamot Earl Grey, Organic Sencha, or Herbal Hibiscus Berry.",
+        "categories": [{ "id": "CAT_CAFE_BEVERAGES" }],
+        "image_ids": ["IMG_CAFE_POUROVER"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_TEA_SM",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_TEA",
+              "name": "Small (12oz Hot)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 395, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_TEA_LG",
+            "item_variation_data": {
+              "item_id": "ITEM_CAFE_TEA",
+              "name": "Large (16oz Hot or Iced)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 450, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+
+    {
+      "type": "ITEM",
+      "id": "ITEM_SPECIAL_CARDAMOM",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Seasonal House Special" },
+        "tasting_notes": { "string_value": "Green Cardamom, Panela, Sweet Cream" },
+        "badge": { "string_value": "Café Special" }
+      },
+      "item_data": {
+        "name": "Cardamom Panela Latte",
+        "description": "Freshly cracked green cardamom pods steeped with organic unrefined cane panela and folded into a rich double espresso.",
+        "categories": [{ "id": "CAT_CAFE_SPECIALS" }],
+        "image_ids": ["IMG_CAFE_LATTE"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_MILK", "min_selected_modifiers": 0, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CARDAMOM_12",
+            "item_variation_data": {
+              "item_id": "ITEM_SPECIAL_CARDAMOM",
+              "name": "Small (12oz Hot)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 575, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CARDAMOM_16",
+            "item_variation_data": {
+              "item_id": "ITEM_SPECIAL_CARDAMOM",
+              "name": "Large (16oz Hot)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 650, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CARDAMOM_ICED",
+            "item_variation_data": {
+              "item_id": "ITEM_SPECIAL_CARDAMOM",
+              "name": "Iced (16oz)",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 650, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_SPECIAL_BROWN_SUGAR",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Seasonal House Special" },
+        "tasting_notes": { "string_value": "Cinnamon Brown Sugar, Shaken Espresso, Oat Foam" },
+        "badge": { "string_value": "Iced Favorite" }
+      },
+      "item_data": {
+        "name": "Iced Brown Sugar Shaken Espresso",
+        "description": "Double El-Jefe espresso hand-shaken over ice with house-made cinnamon brown sugar syrup and topped with silky cold oat milk.",
+        "categories": [{ "id": "CAT_CAFE_SPECIALS" }],
+        "image_ids": ["IMG_CAFE_COLDBREW"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_SHAKEN_16",
+            "item_variation_data": {
+              "item_id": "ITEM_SPECIAL_BROWN_SUGAR",
+              "name": "16oz Iced",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 625, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_SHAKEN_20",
+            "item_variation_data": {
+              "item_id": "ITEM_SPECIAL_BROWN_SUGAR",
+              "name": "20oz Iced",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 695, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+
+    {
+      "type": "ITEM",
+      "id": "ITEM_MORNING_DELUXE",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Café Kitchen" },
+        "tasting_notes": { "string_value": "NY Bagel or Croissant, Bacon or Ham, Melted Cheddar" },
+        "badge": { "string_value": "Morning Favorite" }
+      },
+      "item_data": {
+        "name": "The \"Deluxe\" Breakfast Sandwich",
+        "description": "Built hot to order with crisp bacon or ham, farm egg, and melted cheddar on house-baked New York-imported bagels or a flaky butter croissant.",
+        "categories": [{ "id": "CAT_MORNING_BITES" }],
+        "image_ids": ["IMG_CAFE_DELUXE"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_DELUXE_PLAIN",
+            "item_variation_data": {
+              "item_id": "ITEM_MORNING_DELUXE",
+              "name": "Plain NY Bagel",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 850, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_DELUXE_EVERYTHING",
+            "item_variation_data": {
+              "item_id": "ITEM_MORNING_DELUXE",
+              "name": "Everything NY Bagel",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 850, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_DELUXE_CROISSANT",
+            "item_variation_data": {
+              "item_id": "ITEM_MORNING_DELUXE",
+              "name": "Flaky Butter Croissant",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 925, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_MORNING_NY_BAGEL",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Café Kitchen" },
+        "tasting_notes": { "string_value": "Imported NY Dough, Kettle Boiled, Whipped Cream Cheese" },
+        "badge": { "string_value": "Baked Fresh" }
+      },
+      "item_data": {
+        "name": "Toasted NY Bagel & Cream Cheese",
+        "description": "Authentic New York-imported kettle-boiled bagel toasted golden and generously spread with plain or chive cream cheese.",
+        "categories": [{ "id": "CAT_MORNING_BITES" }],
+        "image_ids": ["IMG_CAFE_DELUXE"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_BAGEL_PLAIN",
+            "item_variation_data": {
+              "item_id": "ITEM_MORNING_NY_BAGEL",
+              "name": "Plain Bagel",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 450, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_BAGEL_EVERYTHING",
+            "item_variation_data": {
+              "item_id": "ITEM_MORNING_NY_BAGEL",
+              "name": "Everything Bagel",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 450, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+
+    {
+      "type": "ITEM",
+      "id": "ITEM_AFTERNOON_GIACOMO",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Café Kitchen" },
+        "tasting_notes": { "string_value": "Italian Meats, Aged Provolone, Herb Vinaigrette" },
+        "badge": { "string_value": "Chef Signature" }
+      },
+      "item_data": {
+        "name": "\"The Giacomo\" Italian Sub",
+        "description": "James's culinary-crafted signature Italian sub stacked high with savory cured meats, aged provolone, crisp greens, and zesty house vinaigrette.",
+        "categories": [{ "id": "CAT_AFTERNOON_BITES" }],
+        "image_ids": ["IMG_CAFE_GIACOMO"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_GIACOMO_WHOLE",
+            "item_variation_data": {
+              "item_id": "ITEM_AFTERNOON_GIACOMO",
+              "name": "Whole Sub",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 1150, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_GIACOMO_HALF",
+            "item_variation_data": {
+              "item_id": "ITEM_AFTERNOON_GIACOMO",
+              "name": "Half Sub + Chips",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 895, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_AFTERNOON_TURKEY",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Café Kitchen" },
+        "tasting_notes": { "string_value": "Spicy Spartacus Sauce, Fresh Avocado, Crispy Bacon" },
+        "badge": { "string_value": "House Signature" }
+      },
+      "item_data": {
+        "name": "\"Turkey Do.\" Sandwich",
+        "description": "Oven-roasted turkey breast paired with thick-cut crispy bacon, fresh avocado, and James's house-made spicy Spartacus sauce.",
+        "categories": [{ "id": "CAT_AFTERNOON_BITES" }],
+        "image_ids": ["IMG_CAFE_TURKEY"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_TURKEY_BREAD",
+            "item_variation_data": {
+              "item_id": "ITEM_AFTERNOON_TURKEY",
+              "name": "Toasted Artisan Bread",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 1175, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_TURKEY_WRAP",
+            "item_variation_data": {
+              "item_id": "ITEM_AFTERNOON_TURKEY",
+              "name": "Spinach Herb Wrap",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 1175, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+
+    {
+      "type": "ITEM",
+      "id": "ITEM_DESSERT_CRUMBCAKE",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Café Bakery" },
+        "tasting_notes": { "string_value": "Baked Daily, Cinnamon Streusel, NY Bakery Classic" },
+        "badge": { "string_value": "House Baked" }
+      },
+      "item_data": {
+        "name": "House-Made NY Crumb Cake",
+        "description": "Old-school New York bakery crumb cake with a tender vanilla base and generous cinnamon-butter crumble—made to pair with medium roast drip.",
+        "categories": [{ "id": "CAT_DESSERTS" }],
+        "image_ids": ["IMG_CAFE_CRUMBCAKE"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CRUMB_SINGLE",
+            "item_variation_data": {
+              "item_id": "ITEM_DESSERT_CRUMBCAKE",
+              "name": "Single Square",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 495, "currency": "USD" }
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_CRUMB_WARMED",
+            "item_variation_data": {
+              "item_id": "ITEM_DESSERT_CRUMBCAKE",
+              "name": "Warmed with Butter",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 525, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_DESSERT_BROWNIE",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Café Bakery" },
+        "tasting_notes": { "string_value": "Fudgy Dark Cacao, El-Jefe Espresso Glaze" },
+        "badge": { "string_value": "Bakery Treat" }
+      },
+      "item_data": {
+        "name": "Espresso Fudge Brownie",
+        "description": "Rich dark chocolate fudge brownie infused with freshly pulled El-Jefe espresso and finished with flaky sea salt.",
+        "categories": [{ "id": "CAT_DESSERTS" }],
+        "image_ids": ["IMG_CAFE_CRUMBCAKE"],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_BROWNIE_STD",
+            "item_variation_data": {
+              "item_id": "ITEM_DESSERT_BROWNIE",
+              "name": "Single Square",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 450, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "inventoryCounts": [
+    { "catalog_object_id": "VAR_EL_JEFE_12OZ", "state": "IN_STOCK", "quantity": "28" },
+    { "catalog_object_id": "VAR_EL_JEFE_5LB", "state": "IN_STOCK", "quantity": "8" },
+    { "catalog_object_id": "VAR_FLOWER_POWER_12OZ", "state": "IN_STOCK", "quantity": "19" },
+    { "catalog_object_id": "VAR_FLOWER_POWER_5LB", "state": "IN_STOCK", "quantity": "6" },
+    { "catalog_object_id": "VAR_ETHIOPIA_12OZ", "state": "IN_STOCK", "quantity": "15" },
+    { "catalog_object_id": "VAR_ETHIOPIA_5LB", "state": "IN_STOCK", "quantity": "4" },
+    { "catalog_object_id": "VAR_NICARAGUA_12OZ", "state": "IN_STOCK", "quantity": "24" },
+    { "catalog_object_id": "VAR_NICARAGUA_5LB", "state": "IN_STOCK", "quantity": "5" },
+    { "catalog_object_id": "VAR_PNG_12OZ", "state": "IN_STOCK", "quantity": "14" },
+    { "catalog_object_id": "VAR_KONA_12OZ", "state": "IN_STOCK", "quantity": "4" },
+    { "catalog_object_id": "VAR_YEMEN_12OZ", "state": "IN_STOCK", "quantity": "3" },
+    { "catalog_object_id": "VAR_GUATEMALA_12OZ", "state": "IN_STOCK", "quantity": "18" },
+    { "catalog_object_id": "VAR_GUATEMALA_5LB", "state": "IN_STOCK", "quantity": "6" },
+    { "catalog_object_id": "VAR_CR_DARK_12OZ", "state": "IN_STOCK", "quantity": "22" },
+    { "catalog_object_id": "VAR_CR_DARK_5LB", "state": "IN_STOCK", "quantity": "7" },
+    { "catalog_object_id": "VAR_CR_MED_12OZ", "state": "IN_STOCK", "quantity": "16" },
+    { "catalog_object_id": "VAR_HONDURAS_12OZ", "state": "IN_STOCK", "quantity": "14" },
+    { "catalog_object_id": "VAR_UGANDA_12OZ", "state": "IN_STOCK", "quantity": "11" },
+    { "catalog_object_id": "VAR_FLORES_12OZ", "state": "SOLD_OUT", "quantity": "0" },
+    { "catalog_object_id": "VAR_CONNOISSEUR_12OZ", "state": "IN_STOCK", "quantity": "30" },
+    { "catalog_object_id": "VAR_CONNOISSEUR_5LB", "state": "IN_STOCK", "quantity": "9" },
+    { "catalog_object_id": "VAR_PERU_DECAF_12OZ", "state": "IN_STOCK", "quantity": "17" },
+    { "catalog_object_id": "VAR_NIC_DECAF_12OZ", "state": "IN_STOCK", "quantity": "5" },
+    { "catalog_object_id": "VAR_SUB_MONTHLY", "state": "IN_STOCK", "quantity": "50" },
+    { "catalog_object_id": "VAR_SUB_BIWEEKLY", "state": "IN_STOCK", "quantity": "50" },
+    { "catalog_object_id": "VAR_SAMPLER_3X8", "state": "IN_STOCK", "quantity": "12" },
+    { "catalog_object_id": "VAR_HOLIDAY_BOX", "state": "IN_STOCK", "quantity": "2" },
+    { "catalog_object_id": "VAR_MUG_15OZ", "state": "IN_STOCK", "quantity": "20" },
+    { "catalog_object_id": "VAR_HARIO_1200", "state": "IN_STOCK", "quantity": "8" },
+    { "catalog_object_id": "VAR_CHEMEX_6CUP", "state": "IN_STOCK", "quantity": "3" },
+    { "catalog_object_id": "VAR_FP_800ML", "state": "IN_STOCK", "quantity": "10" },
+    { "catalog_object_id": "VAR_FP_350ML", "state": "IN_STOCK", "quantity": "6" },
+    { "catalog_object_id": "VAR_CAP_SM", "state": "IN_STOCK", "quantity": "9" },
+    { "catalog_object_id": "VAR_CAP_LXL", "state": "IN_STOCK", "quantity": "12" },
+    { "catalog_object_id": "VAR_TEE_M", "state": "IN_STOCK", "quantity": "14" },
+    { "catalog_object_id": "VAR_TEE_L", "state": "IN_STOCK", "quantity": "11" },
+    { "catalog_object_id": "VAR_TEE_XL", "state": "IN_STOCK", "quantity": "7" },
+    { "catalog_object_id": "VAR_TOTE_STD", "state": "IN_STOCK", "quantity": "15" },
+    { "catalog_object_id": "VAR_JURA_E8", "state": "IN_STOCK", "quantity": "1" }
+  ]
+}

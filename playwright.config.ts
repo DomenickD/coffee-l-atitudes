@@ -35,11 +35,11 @@ export default defineConfig({
       },
     },
   ],
-  webServer: process.env.PLAYWRIGHT_NO_SERVER
+      webServer: process.env.PLAYWRIGHT_NO_SERVER
     ? undefined
     : {
         command: `npx next start -p ${port}`,
-        url: `${baseURL}/api/health`,
+        url: `${baseURL}/`,
         reuseExistingServer: true,
         timeout: 60_000,
       },

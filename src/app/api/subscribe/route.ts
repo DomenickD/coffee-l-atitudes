@@ -19,22 +19,35 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const subscriber = await prisma.subscriber.upsert({
-      where: { email: parsed.data.email.toLowerCase() },
-      update: {
-        name: parsed.data.name || undefined,
-      },
-      create: {
-        email: parsed.data.email.toLowerCase(),
-        name: parsed.data.name || null,
-        source: parsed.data.source || "website",
-      },
-    });
+    let id = `sub_${Date.now()}`;
+    try {
+      const subscriber = await prisma.subscriber.upsert({
+        where: { email: parsed.data.email.toLowerCase() },
+        update: {
+          name: parsed.data.name || undefined,
+        },
+        create: {
+          email: parsed.data.email.toLowerCase(),
+          name: parsed.data.name || null,
+          source: parsed.data.source || "website",
+        },
+      });
+      id = subscriber.id;
+    } catch {
+      console.log(
+        "[Subscribe Lead Fallback]",
+        JSON.stringify({
+          email: parsed.data.email.toLowerCase(),
+          name: parsed.data.name || null,
+          source: parsed.data.source || "website",
+        })
+      );
+    }
 
     return NextResponse.json(
       {
         subscribed: true,
-        id: subscriber.id,
+        id,
         message: "Welcome to the Harvest Dispatch.",
       },
       { status: 201 }

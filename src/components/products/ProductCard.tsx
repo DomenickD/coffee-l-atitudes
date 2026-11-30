@@ -1,62 +1,93 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Plus, Sparkles } from "lucide-react";
-import { useCart } from "@/components/cart/CartContext";
-import { computeUnitPriceCents, formatCurrency } from "@/lib/pricing";
+import Link from "next/link";
+import { AlertCircle, Check, Plus, Sparkles } from "lucide-react";
+import {
+  CartModifierSelection,
+  useCart,
+} from "@/components/cart/CartContext";
+import { formatCurrency } from "@/lib/pricing";
+import { NormalizedProduct } from "@/lib/square/types";
 
-export interface ProductCardData {
-  id: string;
-  slug: string;
-  name: string;
-  subtitle: string;
-  description: string;
-  priceCents: number;
-  imageUrl: string;
-  badge: string | null;
-  origin: string | null;
-  roastLevel: string | null;
-  tastingNotes: string[];
-  weightOptions: string[];
-  grindOptions: string[];
-  sizeOptions: string[];
-  category: {
-    slug: string;
-    name: string;
-  };
+interface ProductCardProps {
+  product: NormalizedProduct;
 }
 
-export function ProductCard({ product }: { product: ProductCardData }) {
+export function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCart();
 
-  const [selectedWeight, setSelectedWeight] = useState<string | null>(
-    product.weightOptions[0] ?? null
+  const defaultVarIdx = Math.max(
+    0,
+    product.variations.findIndex((v) => v.inventoryStatus !== "SOLD_OUT")
   );
-  const [selectedGrind, setSelectedGrind] = useState<string | null>(
-    product.grindOptions[0] ?? null
-  );
-  const [selectedSize, setSelectedSize] = useState<string | null>(
-    product.sizeOptions[0] ?? null
-  );
+  const [selectedVarIdx, setSelectedVarIdx] = useState<number>(defaultVarIdx);
+  // Required modifiers start empty so customer explicitly picks Grind Size
+  const [selectedModifiers, setSelectedModifiers] = useState<
+    Record<string, string>
+  >({});
+  const [validationError, setValidationError] = useState<string | null>(null);
   const [justAdded, setJustAdded] = useState(false);
 
-  const unitPriceCents = computeUnitPriceCents(
-    product.priceCents,
-    selectedWeight
+  const selectedVariation =
+    product.variations[selectedVarIdx] || product.variations[0];
+
+  const resolvedModifiers: CartModifierSelection[] = [];
+  for (const list of product.modifierLists) {
+    const chosenId = selectedModifiers[list.id];
+    if (!chosenId) continue;
+    const mod = list.modifiers.find((m) => m.id === chosenId);
+    if (mod) {
+      resolvedModifiers.push({
+        id: mod.id,
+        name: mod.name,
+        listId: list.id,
+        listName: list.name,
+        priceCents: mod.priceCents,
+      });
+    }
+  }
+
+  const modifierExtraCents = resolvedModifiers.reduce(
+    (sum, m) => sum + m.priceCents,
+    0
   );
+  const unitPriceCents =
+    (selectedVariation?.priceCents ?? product.priceCents) + modifierExtraCents;
+
+  const isSoldOut =
+    !selectedVariation || selectedVariation.inventoryStatus === "SOLD_OUT";
+  const isLowStock =
+    !isSoldOut && selectedVariation.inventoryStatus === "LOW_STOCK";
+
+  const detailHref =
+    product.category.slug === "cafe-menu"
+      ? `/shop/${product.slug}`
+      : `/shop/${product.slug}`;
 
   function handleAddToCart() {
+    if (isSoldOut || !selectedVariation) return;
+
+    for (const list of product.modifierLists) {
+      if (list.required && !selectedModifiers[list.id]) {
+        setValidationError(`Please choose a ${list.name} first.`);
+        return;
+      }
+    }
+
+    setValidationError(null);
     addItem({
-      productId: product.id,
+      catalogObjectId: selectedVariation.id,
+      itemId: product.id,
       productSlug: product.slug,
       name: product.name,
+      variationName: selectedVariation.name,
       categorySlug: product.category.slug,
+      fulfillmentScope: product.fulfillmentScope,
       imageUrl: product.imageUrl,
-      basePriceCents: product.priceCents,
+      unitPriceCents,
       quantity: 1,
-      weightOption: selectedWeight,
-      grindOption: selectedGrind,
-      sizeOption: selectedSize,
+      modifiers: resolvedModifiers,
     });
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1200);
@@ -67,24 +98,53 @@ export function ProductCard({ product }: { product: ProductCardData }) {
       data-testid={`product-card-${product.slug}`}
       className="flex flex-col overflow-hidden rounded-2xl border border-crema-200 bg-white shadow-sm transition hover:shadow-md"
     >
-      <div className="relative h-52 overflow-hidden bg-espresso-900">
+      <Link
+        href={detailHref}
+        className="group relative block h-52 overflow-hidden bg-espresso-900"
+      >
         <img
           src={product.imageUrl}
           alt={product.name}
-          className="h-full w-full object-cover"
+          className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${
+            isSoldOut ? "opacity-60 grayscale-[35%]" : ""
+          }`}
         />
-        {product.badge && (
-          <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-espresso-950/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-crema-200 backdrop-blur-sm">
-            <Sparkles className="h-3 w-3 text-crema-300" />
-            {product.badge}
-          </span>
-        )}
+
+        {/* Top-left badges */}
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          {isSoldOut ? (
+            <span
+              data-testid={`sold-out-badge-${product.slug}`}
+              className="rounded-full bg-espresso-950/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-crema-100"
+            >
+              Sold Out
+            </span>
+          ) : isLowStock ? (
+            <span
+              data-testid={`low-stock-badge-${product.slug}`}
+              className="rounded-full bg-terracotta-600 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white shadow-sm"
+            >
+              Low Stock
+              {selectedVariation.stockQuantity !== null
+                ? ` • ${selectedVariation.stockQuantity} left`
+                : ""}
+            </span>
+          ) : product.badge ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-espresso-950/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-crema-200 backdrop-blur-sm">
+              <Sparkles className="h-3 w-3 text-crema-300" />
+              {product.badge}
+            </span>
+          ) : null}
+        </div>
+
         {product.roastLevel && (
-          <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-espresso-900">
-            {product.roastLevel} Roast
+          <span className="absolute bottom-3 right-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-espresso-900 shadow-sm">
+            {product.roastLevel === "Decaf"
+              ? "Decaf"
+              : `${product.roastLevel} Roast`}
           </span>
         )}
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
@@ -95,7 +155,12 @@ export function ProductCard({ product }: { product: ProductCardData }) {
               </p>
             )}
             <h3 className="mt-0.5 font-serif text-lg font-semibold leading-snug text-espresso-950">
-              {product.name}
+              <Link
+                href={detailHref}
+                className="transition hover:text-terracotta-600"
+              >
+                {product.name}
+              </Link>
             </h3>
           </div>
           <span
@@ -106,16 +171,13 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           </span>
         </div>
 
-        <p className="mt-1 text-xs font-medium text-espresso-700">
-          {product.subtitle}
-        </p>
-        <p className="mt-2.5 text-sm leading-relaxed text-espresso-800">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-espresso-800">
           {product.description}
         </p>
 
         {product.tastingNotes.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {product.tastingNotes.map((note) => (
+            {product.tastingNotes.slice(0, 3).map((note) => (
               <span
                 key={note}
                 className="rounded-full bg-crema-100 px-2.5 py-0.5 text-[11px] font-medium text-espresso-800"
@@ -126,100 +188,130 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           </div>
         )}
 
-        {/* Interactive Selectors */}
+        {/* Variation & Modifier Selectors */}
         <div className="mt-auto space-y-3 pt-5">
-          {product.weightOptions.length > 0 && (
+          {product.variations.length > 1 && (
             <div>
               <span className="block text-[11px] font-semibold uppercase tracking-wider text-espresso-700">
-                Bag Weight
+                {product.category.slug === "cafe-menu" ? "Size / Option" : "Size"}
               </span>
-              <div className="mt-1.5 grid grid-cols-3 gap-1.5">
-                {product.weightOptions.map((weight) => (
-                  <button
-                    key={weight}
-                    type="button"
-                    onClick={() => setSelectedWeight(weight)}
-                    aria-pressed={selectedWeight === weight}
-                    data-testid={`weight-${product.slug}-${weight}`}
-                    className={`rounded-lg border px-2 py-1.5 text-xs font-semibold transition ${
-                      selectedWeight === weight
-                        ? "border-espresso-950 bg-espresso-950 text-crema-50"
-                        : "border-crema-300 bg-crema-50 text-espresso-800 hover:border-espresso-700"
-                    }`}
-                  >
-                    {weight}
-                  </button>
-                ))}
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {product.variations.map((v, idx) => {
+                  const vSoldOut = v.inventoryStatus === "SOLD_OUT";
+                  const active = idx === selectedVarIdx;
+                  return (
+                    <button
+                      key={v.id}
+                      type="button"
+                      disabled={vSoldOut}
+                      onClick={() => setSelectedVarIdx(idx)}
+                      aria-pressed={active}
+                      data-testid={`variation-${product.slug}-${idx}`}
+                      className={`flex-1 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                        active
+                          ? "border-espresso-950 bg-espresso-950 text-crema-50"
+                          : vSoldOut
+                            ? "cursor-not-allowed border-crema-200 bg-crema-100 text-espresso-600/50 line-through"
+                            : "border-crema-300 bg-crema-50 text-espresso-800 hover:border-espresso-700"
+                      }`}
+                    >
+                      {v.name}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}
 
-          {product.grindOptions.length > 0 && (
-            <div>
-              <label
-                htmlFor={`grind-${product.slug}`}
-                className="block text-[11px] font-semibold uppercase tracking-wider text-espresso-700"
-              >
-                Grind Style
-              </label>
-              <select
-                id={`grind-${product.slug}`}
-                data-testid={`grind-select-${product.slug}`}
-                value={selectedGrind ?? ""}
-                onChange={(e) => setSelectedGrind(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-crema-300 bg-crema-50 px-3 py-2 text-xs font-medium text-espresso-950 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700"
-              >
-                {product.grindOptions.map((grind) => (
-                  <option key={grind} value={grind}>
-                    {grind}
+          {product.modifierLists.map((list) => {
+            const isGrind = list.name.toLowerCase().includes("grind");
+            return (
+              <div key={list.id}>
+                <label
+                  htmlFor={`mod-${product.slug}-${list.id}`}
+                  className="block text-[11px] font-semibold uppercase tracking-wider text-espresso-700"
+                >
+                  {list.name}
+                  {list.required && (
+                    <span className="ml-1 text-terracotta-600">*</span>
+                  )}
+                </label>
+                <select
+                  id={`mod-${product.slug}-${list.id}`}
+                  data-testid={
+                    isGrind
+                      ? `grind-select-${product.slug}`
+                      : `modifier-select-${product.slug}-${list.id}`
+                  }
+                  value={selectedModifiers[list.id] ?? ""}
+                  onChange={(e) => {
+                    setSelectedModifiers((prev) => ({
+                      ...prev,
+                      [list.id]: e.target.value,
+                    }));
+                    setValidationError(null);
+                  }}
+                  className={`mt-1 w-full rounded-lg border bg-crema-50 px-3 py-2 text-xs font-medium text-espresso-950 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700 ${
+                    validationError && list.required && !selectedModifiers[list.id]
+                      ? "border-terracotta-600 ring-1 ring-terracotta-600"
+                      : "border-crema-300"
+                  }`}
+                >
+                  <option value="">
+                    {list.required
+                      ? `Select ${list.name} (Required)...`
+                      : `No ${list.name} preference`}
                   </option>
-                ))}
-              </select>
-            </div>
+                  {list.modifiers.map((mod) => (
+                    <option key={mod.id} value={mod.id}>
+                      {mod.name}
+                      {mod.priceCents > 0
+                        ? ` (+${formatCurrency(mod.priceCents)})`
+                        : ""}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            );
+          })}
+
+          {validationError && (
+            <p
+              role="alert"
+              data-testid={`validation-error-${product.slug}`}
+              className="flex items-center gap-1.5 text-xs font-medium text-terracotta-600"
+            >
+              <AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />
+              {validationError}
+            </p>
           )}
 
-          {product.sizeOptions.length > 0 && (
-            <div>
-              <label
-                htmlFor={`size-${product.slug}`}
-                className="block text-[11px] font-semibold uppercase tracking-wider text-espresso-700"
-              >
-                Option / Size
-              </label>
-              <select
-                id={`size-${product.slug}`}
-                data-testid={`size-select-${product.slug}`}
-                value={selectedSize ?? ""}
-                onChange={(e) => setSelectedSize(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-crema-300 bg-crema-50 px-3 py-2 text-xs font-medium text-espresso-950 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700"
-              >
-                {product.sizeOptions.map((size) => (
-                  <option key={size} value={size}>
-                    {size}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            data-testid={`add-to-cart-${product.slug}`}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-espresso-950 px-4 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
-          >
-            {justAdded ? (
-              <>
-                <Check className="h-4 w-4" />
-                Added to Bag
-              </>
-            ) : (
-              <>
-                <Plus className="h-4 w-4" />
-                Add to Bag • {formatCurrency(unitPriceCents)}
-              </>
-            )}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={isSoldOut}
+              onClick={handleAddToCart}
+              data-testid={`add-to-cart-${product.slug}`}
+              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-espresso-950 px-4 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800 disabled:cursor-not-allowed disabled:bg-espresso-700/40 disabled:text-espresso-800/60"
+            >
+              {isSoldOut ? (
+                "Sold Out"
+              ) : justAdded ? (
+                <>
+                  <Check className="h-4 w-4" />
+                  Added to Bag
+                </>
+              ) : (
+                <>
+                  <Plus className="h-4 w-4" />
+                  {product.category.slug === "cafe-menu"
+                    ? "Add to Order"
+                    : "Add to Bag"}{" "}
+                  • {formatCurrency(unitPriceCents)}
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </article>

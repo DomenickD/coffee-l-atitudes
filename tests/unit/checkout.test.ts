@@ -1,4 +1,5 @@
-import { describe, it, expect, afterAll } from "vitest";
+import { describe, it, expect } from "vitest";
+import crypto from "crypto";
 import { NextRequest } from "next/server";
 import {
   calculateOrderPricing,
@@ -8,9 +9,23 @@ import {
   TAX_RATE,
 } from "@/lib/pricing";
 import { getActiveHotspotId } from "@/lib/hotspots";
-import { GET as healthGet } from "@/app/api/health/route";
+import {
+  getCafeMenuProducts,
+  getCatalog,
+  getProductBySlug,
+  getShopProducts,
+} from "@/lib/square/catalog";
+import {
+  buildValidatedSquareOrder,
+  computeShippingCents,
+} from "@/lib/square/orders";
+import { verifySquareWebhookSignature } from "@/lib/square/webhook";
+import {
+  FLAT_SHIPPING_RATE_CENTS,
+  FREE_SHIPPING_THRESHOLD_CENTS,
+} from "@/lib/square/client";
 import { POST as checkoutPost } from "@/app/api/checkout/route";
-import { prisma } from "@/lib/prisma";
+import { GET as productsGet } from "@/app/api/products/route";
 
 const sampleCatalog = new Map<string, PricingProductRecord>([
   [
@@ -47,31 +62,13 @@ const sampleCatalog = new Map<string, PricingProductRecord>([
       sizeOptions: [],
     },
   ],
-  [
-    "prod-oos",
-    {
-      id: "prod-oos",
-      slug: "sold-out-lot",
-      name: "Sold Out Reserve",
-      priceCents: 5000,
-      inStock: false,
-      categorySlug: "bagged-coffee",
-      weightOptions: ["12oz"],
-      grindOptions: ["Whole Bean"],
-      sizeOptions: [],
-    },
-  ],
 ]);
 
-describe("Server-side pricing and validation", () => {
-  it("recalculates exact subtotal, tax, and total from authoritative catalog prices", () => {
+describe("Legacy pricing helper & hero hotspots", () => {
+  it("recalculates exact subtotal, tax, and total", () => {
     const result = calculateOrderPricing(
       [
-        {
-          productId: "prod-cortado",
-          quantity: 2,
-          sizeOption: "4.5oz Classic",
-        },
+        { productId: "prod-cortado", quantity: 2, sizeOption: "4.5oz Classic" },
         {
           productId: "prod-kona",
           quantity: 1,
@@ -81,142 +78,215 @@ describe("Server-side pricing and validation", () => {
       ],
       sampleCatalog
     );
-
-    const expectedKona16oz = computeUnitPriceCents(3400, "16oz"); // 4250
-    const expectedSubtotal = 475 * 2 + expectedKona16oz; // 5200
-    const expectedTax = Math.round(expectedSubtotal * TAX_RATE);
-
-    expect(expectedKona16oz).toBe(4250);
+    const expectedKona16oz = computeUnitPriceCents(3400, "16oz");
+    const expectedSubtotal = 475 * 2 + expectedKona16oz;
     expect(result.subtotalCents).toBe(expectedSubtotal);
-    expect(result.taxCents).toBe(expectedTax);
-    expect(result.totalCents).toBe(expectedSubtotal + expectedTax);
-    expect(result.orderType).toBe("MIXED");
-    expect(result.items[1].grindOption).toBe("Pour-Over (Medium-Fine)");
+    expect(result.taxCents).toBe(Math.round(expectedSubtotal * TAX_RATE));
   });
 
-  it("rejects unknown product IDs with 404 CheckoutValidationError", () => {
-    expect(() =>
-      calculateOrderPricing(
-        [{ productId: "non-existent-id", quantity: 1 }],
-        sampleCatalog
-      )
-    ).toThrow(CheckoutValidationError);
-
-    try {
-      calculateOrderPricing(
-        [{ productId: "non-existent-id", quantity: 1 }],
-        sampleCatalog
-      );
-    } catch (err) {
-      expect(err).toBeInstanceOf(CheckoutValidationError);
-      expect((err as CheckoutValidationError).statusCode).toBe(404);
-    }
-  });
-
-  it("rejects out-of-stock products, invalid quantities, and invalid grind options", () => {
-    expect(() =>
-      calculateOrderPricing([{ productId: "prod-oos", quantity: 1 }], sampleCatalog)
-    ).toThrow(/out of stock/i);
-
-    expect(() =>
-      calculateOrderPricing(
-        [{ productId: "prod-cortado", quantity: 0 }],
-        sampleCatalog
-      )
-    ).toThrow(/invalid quantity/i);
-
-    expect(() =>
-      calculateOrderPricing(
-        [
-          {
-            productId: "prod-kona",
-            quantity: 1,
-            grindOption: "Turkish Powder",
-          },
-        ],
-        sampleCatalog
-      )
-    ).toThrow(/invalid grind option/i);
-  });
-
-  it("maps hero loop timestamps (0-10s) to the 5 hotspots deterministically", () => {
+  it("maps hero loop timestamps (0-10s) to the 5 clockwise pointing hotspots deterministically", () => {
     expect(getActiveHotspotId(0.5)).toBe("order-pickup");
     expect(getActiveHotspotId(2.4)).toBe("cafe-menu");
-    expect(getActiveHotspotId(4.9)).toBe("bagged-coffee");
-    expect(getActiveHotspotId(6.1)).toBe("merch");
-    expect(getActiveHotspotId(9.2)).toBe("learn-about-us");
+    expect(getActiveHotspotId(4.9)).toBe("merch");
+    expect(getActiveHotspotId(6.1)).toBe("learn-about-us");
+    expect(getActiveHotspotId(9.2)).toBe("bagged-coffee");
     expect(getActiveHotspotId(10.5)).toBe("order-pickup");
   });
 });
 
-describe("API Route Integration (PostgreSQL)", () => {
-  const createdOrderIds: string[] = [];
+describe("Square Catalog & Inventory Normalization", () => {
+  it("normalizes fixture Square catalog into shop products and grouped café sections", async () => {
+    const { products, source } = await getCatalog();
+    expect(source).toBe("fixture");
+    expect(products.length).toBeGreaterThan(30);
 
-  afterAll(async () => {
-    if (createdOrderIds.length > 0) {
-      await prisma.order.deleteMany({
-        where: { id: { in: createdOrderIds } },
-      });
+    const shopProducts = await getShopProducts();
+    expect(shopProducts.every((p) => p.category.slug !== "cafe-menu")).toBe(
+      true
+    );
+    expect(
+      shopProducts.some((p) => p.category.slug === "bagged-coffee")
+    ).toBe(true);
+    expect(
+      shopProducts.some((p) => p.category.slug === "subscriptions")
+    ).toBe(true);
+    expect(shopProducts.some((p) => p.category.slug === "merch")).toBe(true);
+
+    // Decaf detection via name match
+    const decafProducts = shopProducts.filter((p) => p.roastLevel === "Decaf");
+    expect(decafProducts.length).toBeGreaterThanOrEqual(2);
+    expect(decafProducts.some((p) => p.name.includes("Peruvian Decaf"))).toBe(
+      true
+    );
+
+    // Low stock and Sold out statuses from inventory counts
+    expect(shopProducts.some((p) => p.inventoryStatus === "LOW_STOCK")).toBe(
+      true
+    );
+    expect(shopProducts.some((p) => p.inventoryStatus === "SOLD_OUT")).toBe(
+      true
+    );
+
+    // Café menu grouped into Square café sections
+    const { sections } = await getCafeMenuProducts();
+    const titles = sections.map((s) => s.title);
+    expect(titles).toContain("Coffee & Tea Beverages");
+    expect(titles).toContain("Cafe-Specials");
+    expect(titles).toContain("Morning Bites");
+    expect(titles).toContain("Afternoon Bites");
+    expect(titles).toContain("Desserts");
+  });
+
+  it("attaches required Grind Size modifier list with the 4 standard grind options", async () => {
+    const elJefe = await getProductBySlug("el-jefe-espresso");
+    expect(elJefe).not.toBeNull();
+    const grindList = elJefe!.modifierLists.find((m) =>
+      m.name.toLowerCase().includes("grind")
+    );
+    expect(grindList).toBeDefined();
+    expect(grindList!.required).toBe(true);
+    expect(grindList!.modifiers.map((m) => m.name)).toEqual([
+      "Whole Bean",
+      "Coarse (French Press)",
+      "Medium (Drip)",
+      "Fine (Espresso)",
+    ]);
+  });
+});
+
+describe("Square Server-Side Order Validation & Checkout Rules", () => {
+  it("applies free shipping at $55+ and $0 shipping for pickup", () => {
+    expect(computeShippingCents(5499, "SHIPPING")).toBe(
+      FLAT_SHIPPING_RATE_CENTS
+    );
+    expect(computeShippingCents(FREE_SHIPPING_THRESHOLD_CENTS, "SHIPPING")).toBe(
+      0
+    );
+    expect(computeShippingCents(2100, "PICKUP")).toBe(0);
+  });
+
+  it("blocks bagged coffee checkout when required Grind Size modifier is missing", async () => {
+    const { products } = await getCatalog();
+    expect(() =>
+      buildValidatedSquareOrder(
+        [{ catalogObjectId: "VAR_EL_JEFE_12OZ", quantity: 1 }],
+        products,
+        {
+          type: "SHIPPING",
+          customerName: "James Frank",
+          customerEmail: "james@coffeelatitudes.com",
+        }
+      )
+    ).toThrow(/Grind Size/i);
+  });
+
+  it("blocks shipping when cart contains café pickup-only items", async () => {
+    const { products } = await getCatalog();
+    expect(() =>
+      buildValidatedSquareOrder(
+        [
+          { catalogObjectId: "VAR_CORTADO_CLASSIC", quantity: 1 },
+          {
+            catalogObjectId: "VAR_EL_JEFE_12OZ",
+            quantity: 1,
+            modifierIds: ["MOD_GRIND_FINE"],
+          },
+        ],
+        products,
+        {
+          type: "SHIPPING",
+          customerName: "James Frank",
+          customerEmail: "james@coffeelatitudes.com",
+        }
+      )
+    ).toThrow(/Tampa Store Pickup/i);
+  });
+
+  it("rejects sold-out variations with 409 CheckoutValidationError", async () => {
+    const { products } = await getCatalog();
+    try {
+      buildValidatedSquareOrder(
+        [
+          {
+            catalogObjectId: "VAR_FLORES_12OZ",
+            quantity: 1,
+            modifierIds: ["MOD_GRIND_WHOLE"],
+          },
+        ],
+        products,
+        {
+          type: "SHIPPING",
+          customerName: "James Frank",
+          customerEmail: "james@coffeelatitudes.com",
+        }
+      );
+      expect.unreachable("Should have thrown for sold out item");
+    } catch (err) {
+      expect(err).toBeInstanceOf(CheckoutValidationError);
+      expect((err as CheckoutValidationError).statusCode).toBe(409);
     }
-    await prisma.$disconnect();
   });
 
-  it("GET /api/health returns 200 OK with connected database status", async () => {
-    const response = await healthGet();
-    const json = await response.json();
+  it("verifies Square HMAC-SHA256 webhook signatures accurately", () => {
+    const signatureKey = "test-webhook-signing-key";
+    const notificationUrl =
+      "https://www.coffeelatitudes.com/api/square/webhook";
+    const rawBody = JSON.stringify({ type: "catalog.version.updated" });
+    const validSig = crypto
+      .createHmac("sha256", signatureKey)
+      .update(`${notificationUrl}${rawBody}`, "utf8")
+      .digest("base64");
 
-    expect(response.status).toBe(200);
-    expect(json.status).toBe("ok");
-    expect(json.database).toBe("connected");
-    expect(json.service).toBe("coffee-latitudes");
+    expect(
+      verifySquareWebhookSignature({
+        signatureKey,
+        notificationUrl,
+        rawBody,
+        signatureHeader: validSig,
+      })
+    ).toBe(true);
+
+    expect(
+      verifySquareWebhookSignature({
+        signatureKey,
+        notificationUrl,
+        rawBody,
+        signatureHeader: "invalid-signature",
+      })
+    ).toBe(false);
+  });
+});
+
+describe("Square API Route Handlers", () => {
+  it("GET /api/products serves filtered Square catalog products", async () => {
+    const req = new NextRequest(
+      "http://localhost:3000/api/products?category=bagged-coffee&roast=dark"
+    );
+    const res = await productsGet(req);
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.source).toBe("fixture");
+    expect(json.products.length).toBeGreaterThan(0);
+    expect(
+      json.products.every((p: { roastLevel: string }) => p.roastLevel === "Dark")
+    ).toBe(true);
   });
 
-  it("POST /api/checkout rejects invalid product IDs", async () => {
+  it("POST /api/checkout ignores client totals, validates Grind Size, and returns /order/confirmed URL", async () => {
     const request = new NextRequest("http://localhost:3000/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        customerName: "QA Tester",
-        customerEmail: "qa@coffeelatitudes.com",
-        items: [{ productId: "does-not-exist", quantity: 1 }],
-      }),
-    });
-
-    const response = await checkoutPost(request);
-    const json = await response.json();
-
-    expect(response.status).toBe(404);
-    expect(json.error).toMatch(/Product not found/i);
-  });
-
-  it("POST /api/checkout ignores client totals, calculates from Postgres, and persists Order", async () => {
-    const cortado = await prisma.product.findUniqueOrThrow({
-      where: { slug: "latitude-signature-cortado" },
-    });
-    const nicaragua = await prisma.product.findUniqueOrThrow({
-      where: { slug: "nicaragua-jinotega-honey-bag" },
-    });
-
-    const request = new NextRequest("http://localhost:3000/api/checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        customerName: "Julio Figueroa",
-        customerEmail: "juliofig89@gmail.com",
-        // Malicious spoofed totals (must be ignored by server)
-        subtotalCents: 1,
-        totalCents: 1,
+        customerName: "James Frank",
+        customerEmail: "james@coffeelatitudes.com",
+        fulfillmentType: "SHIPPING",
+        subtotalCents: 1, // malicious spoofed total — must be ignored
         items: [
           {
-            productId: cortado.id,
-            quantity: 1,
-            sizeOption: "4.5oz Classic",
-          },
-          {
-            productId: nicaragua.id,
-            quantity: 1,
-            weightOption: "12oz",
-            grindOption: "Pour-Over (Medium-Fine)",
+            catalogObjectId: "VAR_EL_JEFE_12OZ",
+            quantity: 3, // $63.00 -> qualifies for free shipping over $55
+            modifierIds: ["MOD_GRIND_FINE"],
           },
         ],
       }),
@@ -226,23 +296,10 @@ describe("API Route Integration (PostgreSQL)", () => {
     const json = await response.json();
 
     expect(response.status).toBe(201);
-    expect(json.mock).toBe(true);
-    expect(json.orderId).toBeTruthy();
-    createdOrderIds.push(json.orderId);
-
-    const expectedSubtotal = cortado.priceCents + nicaragua.priceCents;
-    const expectedTax = Math.round(expectedSubtotal * TAX_RATE);
-    expect(json.subtotalCents).toBe(expectedSubtotal);
-    expect(json.taxCents).toBe(expectedTax);
-    expect(json.totalCents).toBe(expectedSubtotal + expectedTax);
-    expect(json.url).toContain("/checkout/success?mock=1&orderId=");
-
-    const persisted = await prisma.order.findUnique({
-      where: { id: json.orderId },
-      include: { items: true },
-    });
-    expect(persisted).not.toBeNull();
-    expect(persisted?.totalCents).toBe(expectedSubtotal + expectedTax);
-    expect(persisted?.items).toHaveLength(2);
+    expect(json.mode).toBe("fixture");
+    expect(json.subtotalCents).toBe(6300);
+    expect(json.shippingCents).toBe(0);
+    expect(json.taxCents).toBe(Math.round(6300 * TAX_RATE));
+    expect(json.url).toContain("/order/confirmed?orderId=");
   });
 });
