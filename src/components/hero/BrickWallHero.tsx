@@ -137,17 +137,18 @@ export function BrickWallHero() {
       data-testid="brick-wall-hero"
       className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#5f2a14] pt-20 text-crema-50"
     >
-      {/* Full-bleed blurred brick ambiance matching the real photo's brick wall */}
+      {/* Crisp full-bleed brick wall background matching James's photo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: "url('/images/brickbackground.png')",
+          backgroundRepeat: "repeat",
+          backgroundPosition: "center top",
+          backgroundSize: "440px auto",
+        }}
       >
-        <img
-          src="/images/6oclock.png"
-          alt=""
-          className="h-full w-full scale-125 object-cover opacity-45 blur-2xl saturate-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-espresso-950/65 via-[#4b2110]/45 to-espresso-950/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-espresso-950/55 via-espresso-950/15 to-espresso-950/65" />
       </div>
 
       {/* Compact Editorial Eyebrow above James */}

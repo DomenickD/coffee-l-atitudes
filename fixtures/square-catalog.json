@@ -261,6 +261,69 @@
     },
     {
       "type": "ITEM",
+      "id": "ITEM_NICARAGUA_JOSEFINA_MARIO",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Jinotega, Nicaragua (13.1° N)" },
+        "tasting_notes": { "string_value": "Yellow Peach, White Grape Juice, Orange Blossom" },
+        "badge": { "string_value": "Featured Origin Story" },
+        "featured": { "boolean_value": true }
+      },
+      "item_data": {
+        "name": "Nicaragua Josefina & Mario (Yellows) 2026",
+        "description": "Region: Jinotega · Farmer: Josefina & Mario Gonzalez · Variety: Yellow Catuai, Caturra Estrella · Altitude: 4,300 ft · Process: Washed · Fermentation Time: 17-hr fermentation · Tasting Notes: yellow peach, white grape juice, orange blossom. Farmed by Josefina, Mario, and their seven children and carried down the mountain on horseback.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_LIGHT_ROAST" }],
+        "image_ids": ["IMG_NICARAGUA"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_NIC_JM_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_NICARAGUA_JOSEFINA_MARIO",
+              "name": "12oz Bag",
+              "sku": "CL-NIC-JM-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2300, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
+      "id": "ITEM_WUSH_WUSH",
+      "custom_attribute_values": {
+        "origin": { "string_value": "Wushwush, Kaffa Zone, Ethiopia (7.3° N)" },
+        "badge": { "string_value": "Rare Heirloom" },
+        "featured": { "boolean_value": false }
+      },
+      "item_data": {
+        "name": "Wush-Wush Heirloom Micro-Lot",
+        "description": "Region: Wushwush, Kaffa Zone · Variety: Wush-Wush Heirloom. A rare low-yield heirloom variety named for the village of Wushwush in southwestern Ethiopia. Lot-specific farm details and pricing pending client confirmation.",
+        "categories": [{ "id": "CAT_BAG_COFFEE" }, { "id": "CAT_LIGHT_ROAST" }],
+        "image_ids": ["IMG_ETHIOPIA"],
+        "modifier_list_info": [
+          { "modifier_list_id": "MOD_LIST_GRIND", "min_selected_modifiers": 1, "max_selected_modifiers": 1, "enabled": true }
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "VAR_WUSH_WUSH_12OZ",
+            "item_variation_data": {
+              "item_id": "ITEM_WUSH_WUSH",
+              "name": "12oz Bag",
+              "sku": "CL-WUSH-12OZ",
+              "pricing_type": "FIXED_PRICING",
+              "price_money": { "amount": 2800, "currency": "USD" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM",
       "id": "ITEM_ETHIOPIA_SIDAMO",
       "custom_attribute_values": {
         "origin": { "string_value": "Sidamo-Guji, Ethiopia (6.0° N)" },
@@ -1713,6 +1776,8 @@
     { "catalog_object_id": "VAR_EL_JEFE_5LB", "state": "IN_STOCK", "quantity": "8" },
     { "catalog_object_id": "VAR_FLOWER_POWER_12OZ", "state": "IN_STOCK", "quantity": "19" },
     { "catalog_object_id": "VAR_FLOWER_POWER_5LB", "state": "IN_STOCK", "quantity": "6" },
+    { "catalog_object_id": "VAR_NIC_JM_12OZ", "state": "IN_STOCK", "quantity": "16" },
+    { "catalog_object_id": "VAR_WUSH_WUSH_12OZ", "state": "SOLD_OUT", "quantity": "0" },
     { "catalog_object_id": "VAR_ETHIOPIA_12OZ", "state": "IN_STOCK", "quantity": "15" },
     { "catalog_object_id": "VAR_ETHIOPIA_5LB", "state": "IN_STOCK", "quantity": "4" },
     { "catalog_object_id": "VAR_NICARAGUA_12OZ", "state": "IN_STOCK", "quantity": "24" },

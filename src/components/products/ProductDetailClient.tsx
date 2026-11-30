@@ -4,13 +4,18 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
+  ArrowRight,
+  BookOpen,
   Check,
   ChevronRight,
+  Compass,
   ExternalLink,
   MapPin,
   Minus,
+  Mountain,
   Plus,
   ShoppingBag,
+  Sprout,
   Store,
   Truck,
 } from "lucide-react";
@@ -18,6 +23,8 @@ import {
   CartModifierSelection,
   useCart,
 } from "@/components/cart/CartContext";
+import { MiniOriginMap } from "@/components/origins/MiniOriginMap";
+import { EnrichedOrigin } from "@/lib/origins/types";
 import { formatCurrency } from "@/lib/pricing";
 import { STORE_ADDRESS, STORE_GOOGLE_MAPS_URL } from "@/lib/square/client";
 import { NormalizedProduct } from "@/lib/square/types";
@@ -26,11 +33,13 @@ import { ProductCard } from "./ProductCard";
 interface ProductDetailClientProps {
   product: NormalizedProduct;
   similarProducts: NormalizedProduct[];
+  origin?: EnrichedOrigin | null;
 }
 
 export function ProductDetailClient({
   product,
   similarProducts,
+  origin = null,
 }: ProductDetailClientProps) {
   const { addItem } = useCart();
 
@@ -482,6 +491,100 @@ export function ProductDetailClient({
             </div>
           </div>
         </div>
+
+        {/* Where It's From (Origin Mini-Map + Fact Strip + Story Link) */}
+        {origin && (
+          <section
+            data-testid="where-its-from-section"
+            className="mt-16 rounded-3xl border border-crema-200 bg-crema-100/60 p-6 sm:p-8"
+          >
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.26em] text-canopy-700">
+                  <Compass className="h-4 w-4 text-terracotta-600" />
+                  Where It&apos;s From
+                </p>
+                <h2 className="mt-1 font-serif text-2xl font-semibold text-espresso-950 sm:text-3xl">
+                  {origin.region}, {origin.country}
+                </h2>
+                {origin.storyHeadline && (
+                  <p className="mt-1 font-serif text-base italic text-terracotta-600">
+                    “{origin.storyHeadline}”
+                  </p>
+                )}
+              </div>
+              <Link
+                href={`/origins/${origin.slug}`}
+                data-testid="where-its-from-story-link"
+                className="inline-flex items-center gap-2 self-start rounded-full bg-espresso-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800 md:self-auto"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                {origin.story ? "Read the Full Story" : "View Origin Profile"}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <MiniOriginMap origin={origin} />
+              </div>
+              <div className="space-y-4 lg:col-span-5">
+                <dl className="grid grid-cols-2 gap-3 text-xs">
+                  {origin.producer && (
+                    <div className="col-span-2 rounded-2xl border border-crema-200 bg-white p-3.5">
+                      <dt className="font-mono text-[10px] uppercase tracking-wider text-espresso-600">
+                        Producer
+                      </dt>
+                      <dd className="mt-0.5 text-sm font-semibold text-espresso-950">
+                        {origin.producer}
+                      </dd>
+                    </div>
+                  )}
+                  {origin.altitudeFt && (
+                    <div className="rounded-2xl border border-crema-200 bg-white p-3.5">
+                      <dt className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-espresso-600">
+                        <Mountain className="h-3 w-3 text-canopy-700" />
+                        Altitude
+                      </dt>
+                      <dd className="mt-0.5 text-sm font-semibold text-espresso-950">
+                        {origin.altitudeFt.toLocaleString()} ft
+                      </dd>
+                    </div>
+                  )}
+                  {origin.process && (
+                    <div className="rounded-2xl border border-crema-200 bg-white p-3.5">
+                      <dt className="font-mono text-[10px] uppercase tracking-wider text-espresso-600">
+                        Process
+                      </dt>
+                      <dd className="mt-0.5 text-sm font-semibold text-espresso-950">
+                        {origin.process}
+                      </dd>
+                    </div>
+                  )}
+                  {origin.variety && origin.variety.length > 0 && (
+                    <div className="col-span-2 rounded-2xl border border-crema-200 bg-white p-3.5">
+                      <dt className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-espresso-600">
+                        <Sprout className="h-3 w-3 text-canopy-700" />
+                        Variety
+                      </dt>
+                      <dd className="mt-0.5 text-sm font-semibold text-espresso-950">
+                        {origin.variety.join(", ")}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+
+                <Link
+                  href={`/origins?origin=${origin.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta-600 hover:text-espresso-950"
+                >
+                  Explore on the Coffee Belt Map
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Similar Items */}
         {similarProducts.length > 0 && (

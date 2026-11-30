@@ -158,8 +158,13 @@ export function Footer() {
               </h3>
               <ul className="mt-4 space-y-2.5">
                 <li>
+                  <Link href="/origins" className="hover:text-white">
+                    Origins Map &amp; Stories
+                  </Link>
+                </li>
+                <li>
                   <Link href="/about" className="hover:text-white">
-                    About Us &amp; Origins
+                    About Us &amp; Craft
                   </Link>
                 </li>
                 <li>

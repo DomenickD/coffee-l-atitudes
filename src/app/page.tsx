@@ -2,29 +2,36 @@ import React, { Suspense } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   Coffee,
   Compass,
   Flame,
+  MapPin,
+  Moon,
   Package,
   RefreshCw,
-  Sun,
-  Moon,
   Sparkles,
+  Sun,
 } from "lucide-react";
 import { getFarmLots } from "@/lib/farm-lots";
 import { getFeaturedProducts } from "@/lib/square/catalog";
+import { getVerifiedOrigins } from "@/lib/origins";
 import { BrickWallHero } from "@/components/hero/BrickWallHero";
 import { LotTrackerCard } from "@/components/traceability/LotTrackerCard";
 import { ProductCard } from "@/components/products/ProductCard";
 import { WholesaleInquiryForm } from "@/components/home/WholesaleInquiryForm";
+import { WorldMapSvg } from "@/components/origins/WorldMapSvg";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [farmLots, featuredProducts] = await Promise.all([
+  const [farmLots, featuredProducts, verifiedOrigins] = await Promise.all([
     getFarmLots(),
     getFeaturedProducts(6),
+    getVerifiedOrigins(),
   ]);
+
+  const featuredOrigins = verifiedOrigins.filter((o) => o.featured);
 
   const roastLevels = [
     {
@@ -32,7 +39,7 @@ export default async function HomePage() {
       title: "Light Roast",
       subtitle: "Bright, floral & origin-forward",
       description:
-        "Delicate aromatics, citrus clarity, and vibrant fruit notes—like Flower Power Blend, Ethiopia Sidamo-Guji, and Estate Kona.",
+        "Delicate aromatics, citrus clarity, and vibrant fruit notes—like Nicaragua Josefina & Mario, Ethiopia Sidamo-Guji, and Flower Power Blend.",
       icon: Sun,
       gradient: "from-amber-900/90 via-terracotta-600/85 to-crema-500/80",
     },
@@ -41,7 +48,7 @@ export default async function HomePage() {
       title: "Medium Roast",
       subtitle: "Balanced sweetness & silky body",
       description:
-        "Caramelized honey sweetness with roasted hazelnut and cocoa balance—showcasing Nicaragua Jinotega and Papua New Guinea.",
+        "Caramelized honey sweetness with cocoa and stone-fruit balance—showcasing Guatemala Huehuetenango, Costa Rica Tarrazú, and Yemen Haraz.",
       icon: Flame,
       gradient: "from-espresso-800 via-espresso-700 to-terracotta-600/90",
     },
@@ -58,7 +65,7 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Full-Viewport Time-Synced Brick Wall Hero */}
+      {/* Full-Viewport Interactive Pointing-Owner Brick Wall Hero */}
       <Suspense
         fallback={
           <div className="brick-wall-fallback min-h-[100svh] w-full bg-espresso-950" />
@@ -147,6 +154,120 @@ export default async function HomePage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      {/* Taste the Coffee Belt — Static Map Preview + 2 Featured Stories (zero map JS on home) */}
+      <section
+        data-testid="taste-coffee-belt-section"
+        className="border-t border-crema-200 bg-espresso-950 py-20 text-crema-50"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.28em] text-terracotta-400">
+                <Compass className="h-4 w-4" />
+                23.5° N — 23.5° S • Origins Map &amp; Stories
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                Taste the Coffee Belt
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-crema-200/85">
+                Every single-origin bag we roast in Tampa carries a real place
+                and the hands that harvested it. Explore our interactive map of
+                the Coffee Belt, trace the journey to Tampa, and read the
+                stories behind the beans.
+              </p>
+            </div>
+            <Link
+              href="/origins"
+              data-testid="home-explore-origins-btn"
+              className="inline-flex items-center gap-2 self-start rounded-full bg-terracotta-500 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-terracotta-400 md:self-auto"
+            >
+              Explore All Origins
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {/* Static SVG Map Preview + Featured Story Cards */}
+          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <Link
+              href="/origins?origin=nicaragua-josefina-mario"
+              aria-label="Open the interactive Coffee Belt origins map"
+              className="group block overflow-hidden rounded-3xl border border-white/15 bg-espresso-900 shadow-2xl transition hover:border-terracotta-400/70 lg:col-span-7"
+            >
+              <WorldMapSvg
+                origins={verifiedOrigins}
+                selectedSlug="nicaragua-josefina-mario"
+                showStaticPins={true}
+                showLabels={true}
+              />
+              <div className="flex items-center justify-between border-t border-white/10 bg-espresso-950/90 px-5 py-3 text-xs text-crema-200">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-terracotta-400" />
+                  {verifiedOrigins.length} Coffee Belt origins linked to Tampa
+                </span>
+                <span className="font-semibold text-crema-100 group-hover:text-terracotta-400">
+                  Open Interactive Map →
+                </span>
+              </div>
+            </Link>
+
+            <div className="space-y-4 lg:col-span-5">
+              {featuredOrigins.map((origin) => (
+                <article
+                  key={origin.slug}
+                  data-testid={`home-featured-origin-${origin.slug}`}
+                  className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm transition hover:border-crema-300/40 hover:bg-white/10"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-crema-300">
+                      {origin.country} • {origin.region}
+                    </span>
+                    <span className="font-mono text-[10px] text-crema-200/80">
+                      {origin.distanceToTampaMiles.toLocaleString()} mi to Tampa
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-serif text-xl font-semibold text-white">
+                    {origin.storyHeadline || origin.region}
+                  </h3>
+                  {origin.producer && (
+                    <p className="mt-1 text-xs font-medium text-crema-200">
+                      {origin.producer}
+                    </p>
+                  )}
+                  {origin.tastingNotes && origin.tastingNotes.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {origin.tastingNotes.map((note) => (
+                        <span
+                          key={note}
+                          className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-crema-100"
+                        >
+                          {note}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    <Link
+                      href={`/origins/${origin.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta-400 hover:text-white"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" />
+                      Read the Story
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      href={`/origins?origin=${origin.slug}`}
+                      className="text-xs font-medium text-crema-200/80 underline decoration-crema-300/40 underline-offset-2 hover:text-white"
+                    >
+                      Pin on Map
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -264,7 +385,7 @@ export default async function HomePage() {
               <p className="mt-3 text-base leading-relaxed text-espresso-800">
                 We love sharing the provenance of our coffees and the stories of
                 the families who farm them—publishing lot codes, elevations,
-                cupping scores, and direct farm-gate premiums.
+                cupping scores, and farm-gate details.
               </p>
             </div>
             <Link

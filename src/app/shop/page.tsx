@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import { Package, ShieldCheck, Store, Truck } from "lucide-react";
 import { getShopProducts } from "@/lib/square/catalog";
+import { buildOriginLookupBySquareItemId } from "@/lib/origins";
 import { ShopCatalogClient } from "@/components/products/ShopCatalogClient";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ export const metadata = {
 
 export default async function ShopPage() {
   const products = await getShopProducts();
+  const originLookup = buildOriginLookupBySquareItemId();
 
   return (
     <div className="pt-20">
@@ -59,7 +61,7 @@ export default async function ShopPage() {
             </div>
           }
         >
-          <ShopCatalogClient products={products} />
+          <ShopCatalogClient products={products} originLookup={originLookup} />
         </Suspense>
       </section>
     </div>

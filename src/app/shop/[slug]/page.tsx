@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProductBySlug, getSimilarProducts } from "@/lib/square/catalog";
+import { getOriginForProduct } from "@/lib/origins";
 import { ProductDetailClient } from "@/components/products/ProductDetailClient";
 
 export const dynamic = "force-dynamic";
@@ -37,12 +38,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  const similarProducts = await getSimilarProducts(product, 3);
+  const [similarProducts, origin] = await Promise.all([
+    getSimilarProducts(product, 3),
+    getOriginForProduct(product.id),
+  ]);
 
   return (
     <ProductDetailClient
       product={product}
       similarProducts={similarProducts}
+      origin={origin}
     />
   );
 }

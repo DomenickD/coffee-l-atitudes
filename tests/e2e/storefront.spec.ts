@@ -161,4 +161,94 @@ test.describe("Coffee Latitudes 2.0 — Headless Square Storefront E2E", () => {
     );
     await expect(page.getByTestId("confirmed-subtotal")).toHaveText("$4.75");
   });
+
+  test("Origins Map & Stories demo flow: Home -> Taste the Coffee Belt -> Jinotega pin -> Horseback story -> Bag -> Square Checkout", async ({
+    page,
+  }) => {
+    // 1. Homepage has "Taste the Coffee Belt" section with featured stories
+    await page.goto("/");
+    const beltSection = page.getByTestId("taste-coffee-belt-section");
+    await expect(beltSection).toBeVisible();
+    await expect(
+      page.getByTestId("home-featured-origin-nicaragua-josefina-mario")
+    ).toBeVisible();
+    await expect(
+      page.getByTestId("home-featured-origin-ethiopia-wush-wush")
+    ).toBeVisible();
+
+    // 2. Explore all origins -> interactive map with pins & Tampa pin
+    await page.getByTestId("home-explore-origins-btn").click();
+    await expect(page).toHaveURL(/\/origins/);
+    await expect(page.getByTestId("coffee-belt-map")).toBeVisible();
+    await expect(page.getByTestId("tampa-roastery-pin")).toBeVisible();
+
+    // 3. Click Jinotega pin -> opens Origin card & draws journey arc
+    const jinotegaPin = page.getByTestId(
+      "origin-pin-nicaragua-josefina-mario"
+    );
+    await expect(jinotegaPin).toBeVisible();
+    await jinotegaPin.click();
+    await expect(page.getByTestId("journey-arc")).toBeVisible();
+
+    // Click "Read the Story" in visible card (desktop or mobile sheet)
+    const readStoryLink = page
+      .getByTestId("origin-card-read-story-nicaragua-josefina-mario")
+      .locator("visible=true");
+    await readStoryLink.click();
+
+    // 4. Story page shows horseback story, mini-map, fact strip & working buy box
+    await expect(page).toHaveURL(/\/origins\/nicaragua-josefina-mario/);
+    await expect(page.getByTestId("origin-story-body")).toContainText(
+      /horseback/i
+    );
+    await expect(page.getByTestId("mini-origin-map")).toBeVisible();
+
+    // Required Grind Size blocks add to bag until selected
+    await page.getByTestId("origin-buy-add-to-bag").click();
+    await expect(page.getByTestId("origin-buy-error")).toContainText(
+      /Grind Size/i
+    );
+
+    await page
+      .getByTestId("origin-buy-grind-select")
+      .selectOption("MOD_GRIND_WHOLE");
+    await page.getByTestId("origin-buy-add-to-bag").click();
+
+    const drawer = page.getByTestId("cart-drawer");
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText("Nicaragua Josefina & Mario");
+
+    // 5. Complete checkout via Square demo flow
+    await drawer.locator('input[name="customerName"]').fill("James Frank");
+    await drawer
+      .locator('input[name="customerEmail"]')
+      .fill("james@coffeelatitudes.com");
+    await page.getByTestId("checkout-submit").click();
+    await expect(page).toHaveURL(/\/order\/confirmed\?orderId=/);
+    await expect(page.getByTestId("demo-mode-banner")).toBeVisible();
+  });
+
+  test("Origins: Out-of-season origin has no cart link & product page displays Where It's From + Shop origin filter", async ({
+    page,
+  }) => {
+    // Out-of-season origin (Flores Bajawa) shows Out of Season box and NO Add to Bag button
+    await page.goto("/origins/indonesia-flores-bajawa");
+    await expect(page.getByTestId("origin-out-of-season-box")).toBeVisible();
+    await expect(page.getByTestId("origin-buy-add-to-bag")).toHaveCount(0);
+
+    // Product page displays "Where it's from" mini-map and story link
+    await page.goto("/shop/nicaragua-josefina-mario-yellows-2026");
+    await expect(page.getByTestId("where-its-from-section")).toBeVisible();
+    await expect(page.getByTestId("where-its-from-story-link")).toHaveAttribute(
+      "href",
+      "/origins/nicaragua-josefina-mario"
+    );
+
+    // Shop origin filter filters by country/continent
+    await page.goto("/shop?category=bagged-coffee");
+    await page.getByTestId("shop-origin-filter").selectOption("nicaragua");
+    await expect(
+      page.getByTestId("product-card-nicaragua-josefina-mario-yellows-2026")
+    ).toBeVisible();
+  });
 });

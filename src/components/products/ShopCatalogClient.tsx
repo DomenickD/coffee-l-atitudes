@@ -2,23 +2,34 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Globe2, Search, X } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { NormalizedProduct } from "@/lib/square/types";
+import { OriginContinent } from "@/lib/origins/types";
+
+export type OriginLookupMap = Record<
+  string,
+  { slug: string; country: string; region: string; continent: OriginContinent }
+>;
 
 interface ShopCatalogClientProps {
   products: NormalizedProduct[];
+  originLookup?: OriginLookupMap;
 }
 
 const ITEMS_PER_PAGE = 12;
 
-export function ShopCatalogClient({ products }: ShopCatalogClientProps) {
+export function ShopCatalogClient({
+  products,
+  originLookup = {},
+}: ShopCatalogClientProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
   const paramCategory = searchParams.get("category") || "all";
   const paramRoast = searchParams.get("roast") || "all";
+  const paramOrigin = searchParams.get("origin") || "all";
   const paramQuery = searchParams.get("q") || "";
   const paramPage = Math.max(
     1,
@@ -27,6 +38,7 @@ export function ShopCatalogClient({ products }: ShopCatalogClientProps) {
 
   const [activeCategory, setActiveCategory] = useState<string>(paramCategory);
   const [activeRoast, setActiveRoast] = useState<string>(paramRoast);
+  const [activeOrigin, setActiveOrigin] = useState<string>(paramOrigin);
   const [searchQuery, setSearchQuery] = useState<string>(paramQuery);
   const [page, setPage] = useState<number>(paramPage);
 
@@ -34,30 +46,43 @@ export function ShopCatalogClient({ products }: ShopCatalogClientProps) {
   useEffect(() => {
     setActiveCategory(paramCategory);
     setActiveRoast(paramRoast);
+    setActiveOrigin(paramOrigin);
     setSearchQuery(paramQuery);
     setPage(paramPage);
-  }, [paramCategory, paramRoast, paramQuery, paramPage]);
+  }, [paramCategory, paramRoast, paramOrigin, paramQuery, paramPage]);
 
   function updateUrl(next: {
     category?: string;
     roast?: string;
+    origin?: string;
     q?: string;
     page?: number;
   }) {
     const cat = next.category ?? activeCategory;
     const roast = next.roast ?? activeRoast;
+    const orig = next.origin ?? activeOrigin;
     const q = next.q ?? searchQuery;
     const nextPage = next.page ?? 1;
 
     const params = new URLSearchParams();
     if (cat && cat !== "all") params.set("category", cat);
     if (roast && roast !== "all") params.set("roast", roast);
+    if (orig && orig !== "all") params.set("origin", orig);
     if (q.trim()) params.set("q", q.trim());
     if (nextPage > 1) params.set("page", String(nextPage));
 
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }
+
+  const availableCountries = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of products) {
+      const meta = originLookup[p.id];
+      if (meta?.country) set.add(meta.country);
+    }
+    return Array.from(set).sort();
+  }, [products, originLookup]);
 
   const filtered = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
@@ -72,11 +97,25 @@ export function ShopCatalogClient({ products }: ShopCatalogClientProps) {
           return false;
         }
       }
+      if (activeOrigin !== "all") {
+        const meta = originLookup[p.id];
+        if (!meta) return false;
+        const target = activeOrigin.toLowerCase();
+        const matchesContinent = meta.continent.toLowerCase() === target;
+        const matchesCountry = meta.country.toLowerCase() === target;
+        const matchesSlug = meta.slug.toLowerCase() === target;
+        if (!matchesContinent && !matchesCountry && !matchesSlug) {
+          return false;
+        }
+      }
       if (normalizedQuery) {
+        const meta = originLookup[p.id];
         const haystack = [
           p.name,
           p.description,
           p.origin || "",
+          meta?.country || "",
+          meta?.region || "",
           p.roastLevel || "",
           p.category.name,
           ...p.tastingNotes,
@@ -89,7 +128,7 @@ export function ShopCatalogClient({ products }: ShopCatalogClientProps) {
       }
       return true;
     });
-  }, [products, activeCategory, activeRoast, searchQuery]);
+  }, [products, activeCategory, activeRoast, activeOrigin, searchQuery, originLookup]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
   const safePage = Math.min(page, totalPages);
@@ -111,6 +150,9 @@ export function ShopCatalogClient({ products }: ShopCatalogClientProps) {
     { slug: "decaf", label: "Decaf" },
   ];
 
+  const showCoffeeFilters =
+    activeCategory !== "merch" && activeCategory !== "subscriptions";
+
   return (
     <div>
       {/* Search + Category Filter Tabs */}
@@ -131,16 +173,20 @@ export function ShopCatalogClient({ products }: ShopCatalogClientProps) {
                   aria-selected={isActive}
                   data-testid={`shop-tab-${tab.slug}`}
                   onClick={() => {
-                    const nextRoast =
-                      tab.slug === "merch" || tab.slug === "subscriptions"
-                        ? "all"
-                        : activeRoast;
+                    const resetCoffeeFilters =
+                      tab.slug === "merch" || tab.slug === "subscriptions";
+                    const nextRoast = resetCoffeeFilters ? "all" : activeRoast;
+                    const nextOrigin = resetCoffeeFilters
+                      ? "all"
+                      : activeOrigin;
                     setActiveCategory(tab.slug);
                     setActiveRoast(nextRoast);
+                    setActiveOrigin(nextOrigin);
                     setPage(1);
                     updateUrl({
                       category: tab.slug,
                       roast: nextRoast,
+                      origin: nextOrigin,
                       page: 1,
                     });
                   }}
@@ -190,45 +236,92 @@ export function ShopCatalogClient({ products }: ShopCatalogClientProps) {
           </div>
         </div>
 
-        {/* Roast Level Sub-Filter + Count */}
+        {/* Roast Level + Origin Sub-Filters + Count */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {activeCategory !== "merch" && activeCategory !== "subscriptions" ? (
-            <div
-              aria-label="Filter by roast level"
-              className="flex flex-wrap items-center gap-1.5"
-            >
-              {roastTabs.map((roast) => {
-                const isActive =
-                  activeRoast.toLowerCase() === roast.slug.toLowerCase();
-                return (
-                  <button
-                    key={roast.slug}
-                    type="button"
-                    data-testid={`roast-tab-${roast.slug}`}
-                    onClick={() => {
+          {showCoffeeFilters ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <div
+                aria-label="Filter by roast level"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                {roastTabs.map((roast) => {
+                  const isActive =
+                    activeRoast.toLowerCase() === roast.slug.toLowerCase();
+                  return (
+                    <button
+                      key={roast.slug}
+                      type="button"
+                      data-testid={`roast-tab-${roast.slug}`}
+                      onClick={() => {
+                        const nextCat =
+                          roast.slug !== "all" && activeCategory === "all"
+                            ? "bagged-coffee"
+                            : activeCategory;
+                        setActiveRoast(roast.slug);
+                        setActiveCategory(nextCat);
+                        setPage(1);
+                        updateUrl({
+                          category: nextCat,
+                          roast: roast.slug,
+                          page: 1,
+                        });
+                      }}
+                      className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition ${
+                        isActive
+                          ? "bg-terracotta-600 text-white"
+                          : "bg-crema-100 text-espresso-800 hover:bg-crema-200"
+                      }`}
+                    >
+                      {roast.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Origin Filter (Continent / Country) */}
+              {availableCountries.length > 0 && (
+                <div className="inline-flex items-center gap-1.5">
+                  <Globe2 className="h-3.5 w-3.5 text-canopy-700" />
+                  <label htmlFor="shop-origin-filter" className="sr-only">
+                    Filter by Origin
+                  </label>
+                  <select
+                    id="shop-origin-filter"
+                    data-testid="shop-origin-filter"
+                    value={activeOrigin}
+                    onChange={(e) => {
+                      const val = e.target.value;
                       const nextCat =
-                        roast.slug !== "all" && activeCategory === "all"
+                        val !== "all" && activeCategory === "all"
                           ? "bagged-coffee"
                           : activeCategory;
-                      setActiveRoast(roast.slug);
+                      setActiveOrigin(val);
                       setActiveCategory(nextCat);
                       setPage(1);
                       updateUrl({
                         category: nextCat,
-                        roast: roast.slug,
+                        origin: val,
                         page: 1,
                       });
                     }}
-                    className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition ${
-                      isActive
-                        ? "bg-terracotta-600 text-white"
-                        : "bg-crema-100 text-espresso-800 hover:bg-crema-200"
-                    }`}
+                    className="rounded-full border border-crema-300 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-espresso-900 focus:border-espresso-900 focus:outline-none"
                   >
-                    {roast.label}
-                  </button>
-                );
-              })}
+                    <option value="all">Origin: All</option>
+                    <optgroup label="By Region">
+                      <option value="americas">Central &amp; South America</option>
+                      <option value="africa">Africa</option>
+                      <option value="asia-arabia">Asia &amp; Arabia</option>
+                    </optgroup>
+                    <optgroup label="By Country">
+                      {availableCountries.map((country) => (
+                        <option key={country} value={country.toLowerCase()}>
+                          {country}
+                        </option>
+                      ))}
+                    </optgroup>
+                  </select>
+                </div>
+              )}
             </div>
           ) : (
             <div />
@@ -259,9 +352,16 @@ export function ShopCatalogClient({ products }: ShopCatalogClientProps) {
             onClick={() => {
               setActiveCategory("all");
               setActiveRoast("all");
+              setActiveOrigin("all");
               setSearchQuery("");
               setPage(1);
-              updateUrl({ category: "all", roast: "all", q: "", page: 1 });
+              updateUrl({
+                category: "all",
+                roast: "all",
+                origin: "all",
+                q: "",
+                page: 1,
+              });
             }}
             className="mt-4 rounded-full bg-espresso-950 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-crema-50"
           >
