@@ -18,12 +18,12 @@ export default async function ShopPage() {
 
   return (
     <div className="pt-20">
-      <section className="bg-espresso-950 py-16 text-crema-50">
+      <section className="bg-espresso-950 py-12 text-crema-50 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-crema-300">
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-crema-300 sm:tracking-[0.3em]">
             Small-Batch Tampa Roastery • Powered by Square
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-2 font-serif text-[clamp(1.85rem,4.5vw,3rem)] font-semibold leading-tight tracking-tight text-white">
             Bagged Coffee, Subscriptions &amp; Gear
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-crema-200/85">

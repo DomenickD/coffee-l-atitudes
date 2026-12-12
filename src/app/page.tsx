@@ -6,28 +6,32 @@ import {
   Coffee,
   Compass,
   Flame,
-  MapPin,
   Moon,
   Package,
   RefreshCw,
   Sparkles,
   Sun,
 } from "lucide-react";
+import {
+  HERO_CONFIG,
+  HOME_CONFIG,
+  WHY_COFFEE_LATITUDES_CONTENT,
+} from "@/config/siteConfig";
 import { getFarmLots } from "@/lib/farm-lots";
-import { getFeaturedProducts } from "@/lib/square/catalog";
+import { getMonthlyFeaturedOfferings } from "@/lib/square/catalog";
 import { getVerifiedOrigins } from "@/lib/origins";
-import { BrickWallHero } from "@/components/hero/BrickWallHero";
+import { HeroPointingStage } from "@/components/hero/HeroPointingStage";
+import { HomeOriginsMap } from "@/components/origins/HomeOriginsMap";
 import { LotTrackerCard } from "@/components/traceability/LotTrackerCard";
 import { ProductCard } from "@/components/products/ProductCard";
-import { WholesaleInquiryForm } from "@/components/home/WholesaleInquiryForm";
-import { WorldMapSvg } from "@/components/origins/WorldMapSvg";
+import { NewsletterSignupBand } from "@/components/newsletter/NewsletterSignupBand";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [farmLots, featuredProducts, verifiedOrigins] = await Promise.all([
-    getFarmLots(),
-    getFeaturedProducts(6),
+  const [farmLots, monthlyFeatured, verifiedOrigins] = await Promise.all([
+    HOME_CONFIG.showHarvestLotsSection ? getFarmLots() : Promise.resolve([]),
+    getMonthlyFeaturedOfferings(),
     getVerifiedOrigins(),
   ]);
 
@@ -65,76 +69,156 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Full-Viewport Interactive Pointing-Owner Brick Wall Hero */}
+      {/* Compact Pointing-Button Hero Stage (Scaffolded for Olga & James Photo) */}
       <Suspense
         fallback={
-          <div className="brick-wall-fallback min-h-[100svh] w-full bg-espresso-950" />
+          <div className="brick-wall-fallback min-h-[540px] w-full bg-espresso-950" />
         }
       >
-        <BrickWallHero />
+        <HeroPointingStage />
       </Suspense>
 
-      {/* Be Bold, Be Light, Be What You Want — Signature Coffee Latitudes Statement */}
-      <section className="border-b border-crema-200 bg-crema-100/75">
-        <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-terracotta-600">
-            Celebrate the Moment It Hits Your Lips • Tampa, FL
-          </p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-espresso-950 sm:text-5xl">
-            Be Bold, Be Light, Be What You Want
-          </h2>
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-espresso-800">
-            The best beans mean the best coffee. Founded by James Frank with
-            over 30 years in specialty coffee, Coffee Latitudes curates and
-            roasts artisanal coffees from across the Bean Belt—whether you crave
-            bold dark espresso, bright floral light roasts, or smooth
-            chemical-free decaf.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/shop?category=bagged-coffee"
-              className="inline-flex items-center gap-2 rounded-full bg-espresso-950 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
+      {/* Why Coffee Latitudes — Brand Mission & Storytelling Section */}
+      <section
+        aria-labelledby="why-coffee-latitudes-heading"
+        data-testid="why-coffee-latitudes-section"
+        className="border-b border-crema-200 bg-crema-100/75"
+      >
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="font-mono text-xs uppercase tracking-[0.26em] text-terracotta-600">
+              {WHY_COFFEE_LATITUDES_CONTENT.eyebrow}
+            </p>
+            <h2
+              id="why-coffee-latitudes-heading"
+              className="mt-2.5 font-serif text-[clamp(1.75rem,3.8vw,2.75rem)] font-semibold leading-tight tracking-tight text-espresso-950"
             >
-              Shop All Coffee
+              {WHY_COFFEE_LATITUDES_CONTENT.heading}
+            </h2>
+            {!HERO_CONFIG.keepBeBoldHeadline && (
+              <p className="mt-2 font-serif text-lg italic text-terracotta-600 sm:text-xl">
+                {HERO_CONFIG.beBoldHeadline}
+              </p>
+            )}
+            <p className="mt-4 text-base font-medium leading-relaxed text-espresso-950 sm:text-lg">
+              {WHY_COFFEE_LATITUDES_CONTENT.lead}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-espresso-800 sm:text-base">
+              {WHY_COFFEE_LATITUDES_CONTENT.body}
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {WHY_COFFEE_LATITUDES_CONTENT.highlights.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-crema-200 bg-white/90 p-6 shadow-sm"
+              >
+                <h3 className="font-serif text-lg font-semibold text-espresso-950">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-espresso-800">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              href="/about"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-espresso-900 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-espresso-950 hover:text-crema-50"
+            >
+              Read Our Full Story
               <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/menu#pickup"
-              className="inline-flex items-center gap-2 rounded-full border border-espresso-900 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-espresso-950 hover:text-crema-50"
-            >
-              Order Local Pick-Up
             </Link>
           </div>
         </div>
       </section>
 
+      {/* This Month's Featured Offering — Strictly 3-Slot Showcase (1 Coffee Bag, 1 Food Special, 1 Drink) */}
+      <section
+        aria-labelledby="monthly-featured-heading"
+        data-testid="monthly-featured-section"
+        className="border-b border-crema-200 bg-crema-50 py-14 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-[0.26em] text-terracotta-600">
+                Roastery &amp; Bar Highlights
+              </p>
+              <h2
+                id="monthly-featured-heading"
+                className="mt-2 font-serif text-[clamp(1.75rem,3.6vw,2.5rem)] font-semibold leading-tight tracking-tight text-espresso-950"
+              >
+                This Month&apos;s Featured Offering
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-espresso-800 sm:text-base">
+                Every month we spotlight one standout bag of coffee, one fresh
+                food special, and one handcrafted beverage from our Tampa bar.
+                Free shipping on coffee orders over $55.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/menu#pickup"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-espresso-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
+              >
+                Café Menu
+              </Link>
+              <Link
+                href="/shop"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-espresso-900 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-espresso-950 hover:text-crema-50"
+              >
+                Shop All Coffee
+              </Link>
+            </div>
+          </div>
+
+          <div
+            data-testid="monthly-featured-grid"
+            className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3"
+          >
+            {monthlyFeatured.map((item) => (
+              <ProductCard
+                key={item.slot}
+                product={item.product}
+                featuredCategoryBadge={item.categoryBadge}
+                featuredSlot={item.slot}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Shop by Roast Level */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.28em] text-canopy-700">
+            <p className="font-mono text-xs uppercase tracking-[0.26em] text-canopy-700">
               Roasted Fresh in Small Batches
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-espresso-950 sm:text-4xl">
+            <h2 className="mt-2 font-serif text-[clamp(1.75rem,3.6vw,2.5rem)] font-semibold leading-tight tracking-tight text-espresso-950">
               Shop by Roast Level
             </h2>
           </div>
           <Link
             href="/shop?category=bagged-coffee&roast=decaf"
-            className="text-xs font-semibold uppercase tracking-widest text-terracotta-600 hover:text-espresso-950"
+            className="inline-flex min-h-[40px] items-center text-xs font-semibold uppercase tracking-widest text-terracotta-600 hover:text-espresso-950"
           >
             Looking for Decaf? Browse Peruvian Decaf →
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:mt-10 md:grid-cols-3 md:gap-6">
           {roastLevels.map((roast) => {
             const Icon = roast.icon;
             return (
               <Link
                 key={roast.slug}
                 href={`/shop?category=bagged-coffee&roast=${roast.slug}`}
-                className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br ${roast.gradient} p-8 text-crema-50 shadow-md transition hover:-translate-y-1 hover:shadow-xl`}
+                className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br ${roast.gradient} p-6 text-crema-50 shadow-md transition hover:-translate-y-1 hover:shadow-xl sm:p-8`}
               >
                 <div className="flex items-center justify-between">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
@@ -142,7 +226,7 @@ export default async function HomePage() {
                   </span>
                   <ArrowRight className="h-5 w-5 text-crema-200/75 transition-transform group-hover:translate-x-1" />
                 </div>
-                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.24em] text-crema-200/80">
+                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.22em] text-crema-200/80">
                   {roast.subtitle}
                 </p>
                 <h3 className="mt-1.5 font-serif text-2xl font-semibold text-white">
@@ -157,71 +241,53 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Taste the Coffee Belt — Static Map Preview + 2 Featured Stories (zero map JS on home) */}
+      {/* Taste the Coffee Belt — Interactive Origins Map + Featured Origin Stories */}
       <section
         data-testid="taste-coffee-belt-section"
-        className="border-t border-crema-200 bg-espresso-950 py-20 text-crema-50"
+        className="border-t border-crema-200 bg-espresso-950 py-14 text-crema-50 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.28em] text-terracotta-400">
-                <Compass className="h-4 w-4" />
+              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.24em] text-terracotta-400">
+                <Compass className="h-4 w-4 flex-shrink-0" />
                 23.5° N — 23.5° S • Origins Map &amp; Stories
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-2 font-serif text-[clamp(1.75rem,3.6vw,2.5rem)] font-semibold leading-tight tracking-tight text-white">
                 Taste the Coffee Belt
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-crema-200/85">
+              <p className="mt-3 text-sm leading-relaxed text-crema-200/85 sm:text-base">
                 Every single-origin bag we roast in Tampa carries a real place
-                and the hands that harvested it. Explore our interactive map of
-                the Coffee Belt, trace the journey to Tampa, and read the
-                stories behind the beans.
+                and the hands that harvested it. Click any pin on our Coffee
+                Belt map to read the story behind the beans and shop that
+                origin.
               </p>
             </div>
             <Link
               href="/origins"
               data-testid="home-explore-origins-btn"
-              className="inline-flex items-center gap-2 self-start rounded-full bg-terracotta-500 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-terracotta-400 md:self-auto"
+              className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-full bg-terracotta-500 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-terracotta-400 md:self-auto"
             >
               Explore All Origins
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          {/* Static SVG Map Preview + Featured Story Cards */}
-          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-center">
-            <Link
-              href="/origins?origin=nicaragua-josefina-mario"
-              aria-label="Open the interactive Coffee Belt origins map"
-              className="group block overflow-hidden rounded-3xl border border-white/15 bg-espresso-900 shadow-2xl transition hover:border-terracotta-400/70 lg:col-span-7"
-            >
-              <WorldMapSvg
-                origins={verifiedOrigins}
-                selectedSlug="nicaragua-josefina-mario"
-                showStaticPins={true}
-                showLabels={true}
-              />
-              <div className="flex items-center justify-between border-t border-white/10 bg-espresso-950/90 px-5 py-3 text-xs text-crema-200">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-terracotta-400" />
-                  {verifiedOrigins.length} Coffee Belt origins linked to Tampa
-                </span>
-                <span className="font-semibold text-crema-100 group-hover:text-terracotta-400">
-                  Open Interactive Map →
-                </span>
-              </div>
-            </Link>
+          {/* Interactive SVG Map + Featured Story Cards */}
+          <div className="mt-8 grid gap-8 sm:mt-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <HomeOriginsMap origins={verifiedOrigins} />
+            </div>
 
             <div className="space-y-4 lg:col-span-5">
               {featuredOrigins.map((origin) => (
                 <article
                   key={origin.slug}
                   data-testid={`home-featured-origin-${origin.slug}`}
-                  className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm transition hover:border-crema-300/40 hover:bg-white/10"
+                  className="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm transition hover:border-crema-300/40 hover:bg-white/10 sm:p-6"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-crema-300">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-crema-300">
                       {origin.country} • {origin.region}
                     </span>
                     <span className="font-mono text-[10px] text-crema-200/80">
@@ -251,15 +317,15 @@ export default async function HomePage() {
                   <div className="mt-4 flex flex-wrap items-center gap-4">
                     <Link
                       href={`/origins/${origin.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta-400 hover:text-white"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta-400 hover:text-white"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       Read the Story
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     <Link
-                      href={`/origins?origin=${origin.slug}`}
-                      className="text-xs font-medium text-crema-200/80 underline decoration-crema-300/40 underline-offset-2 hover:text-white"
+                      href={`/origins?origin=${origin.slug}#${origin.slug}`}
+                      className="inline-flex min-h-[36px] items-center text-xs font-medium text-crema-200/80 underline decoration-crema-300/40 underline-offset-2 hover:text-white"
                     >
                       Pin on Map
                     </Link>
@@ -271,57 +337,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Featured Offerings (Roastery & Café Bar) */}
-      <section className="border-y border-crema-200 bg-crema-100/50 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.28em] text-terracotta-600">
-                Roastery &amp; Bar Selections
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-espresso-950 sm:text-4xl">
-                Featured Offerings
-              </h2>
-              <p className="mt-3 text-base text-espresso-800">
-                Order fresh Tampa café drinks &amp; bites for local pick-up or
-                have custom-ground whole beans, subscriptions, and gear shipped
-                from our roaster. Free shipping on orders over $55.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/menu#pickup"
-                className="rounded-full bg-espresso-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
-              >
-                Café Menu
-              </Link>
-              <Link
-                href="/shop"
-                className="rounded-full border border-espresso-900 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-espresso-950 hover:text-crema-50"
-              >
-                Shop All Beans &amp; Gear
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Brewers, Grinders & Subscriptions Spotlight */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-3xl border border-crema-200 bg-white p-8 shadow-sm sm:p-10">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+          <div className="flex flex-col justify-between rounded-3xl border border-crema-200 bg-white p-6 shadow-sm sm:p-10">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-crema-100 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.22em] text-espresso-800">
+              <span className="inline-flex items-center gap-2 rounded-full bg-crema-100 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-espresso-800">
                 <Coffee className="h-3.5 w-3.5 text-terracotta-600" />
                 Home Barista Essentials
               </span>
-              <h2 className="mt-4 font-serif text-3xl font-semibold text-espresso-950">
+              <h2 className="mt-4 font-serif text-2xl font-semibold text-espresso-950 sm:text-3xl">
                 Brewers, Grinders &amp; Accessories
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-espresso-800 sm:text-base">
@@ -330,10 +355,10 @@ export default async function HomePage() {
                 presses, 15oz CL logo mugs, and roastery headwear.
               </p>
             </div>
-            <div className="mt-8">
+            <div className="mt-7">
               <Link
                 href="/shop?category=merch"
-                className="inline-flex items-center gap-2 rounded-full bg-espresso-950 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-espresso-950 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
               >
                 <Package className="h-4 w-4" />
                 Shop Merchandise &amp; Gear
@@ -341,13 +366,13 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl bg-canopy-900 p-8 text-crema-50 shadow-sm sm:p-10">
+          <div className="flex flex-col justify-between rounded-3xl bg-canopy-900 p-6 text-crema-50 shadow-sm sm:p-10">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.22em] text-crema-200">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-crema-200">
                 <RefreshCw className="h-3.5 w-3.5 text-crema-300" />
                 Biweekly &amp; Monthly Boxes
               </span>
-              <h2 className="mt-4 font-serif text-3xl font-semibold text-white">
+              <h2 className="mt-4 font-serif text-2xl font-semibold text-white sm:text-3xl">
                 Coffee Subscriptions &amp; Samplers
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-crema-200/90 sm:text-base">
@@ -357,10 +382,10 @@ export default async function HomePage() {
                 your schedule.
               </p>
             </div>
-            <div className="mt-8">
+            <div className="mt-7">
               <Link
                 href="/shop?category=subscriptions"
-                className="inline-flex items-center gap-2 rounded-full bg-crema-50 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-crema-200"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-crema-50 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-crema-200"
               >
                 <Sparkles className="h-4 w-4" />
                 Explore Subscription Boxes
@@ -370,48 +395,48 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Origin & Farm-to-Cup Traceability Story Section */}
-      <section className="border-t border-crema-200 bg-crema-100/40 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.28em] text-canopy-700">
-                <Compass className="h-4 w-4" />
-                Farm-to-Cup Traceability
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-espresso-950 sm:text-4xl">
-                Current Harvest Lots Across the Bean Belt
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-espresso-800">
-                We love sharing the provenance of our coffees and the stories of
-                the families who farm them—publishing lot codes, elevations,
-                cupping scores, and farm-gate details.
-              </p>
+      {/* Current Harvest Lots (Modularized behind HOME_CONFIG.showHarvestLotsSection) */}
+      {HOME_CONFIG.showHarvestLotsSection && farmLots.length > 0 && (
+        <section
+          data-testid="harvest-lots-section"
+          className="border-t border-crema-200 bg-crema-100/40 py-14 sm:py-16"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.26em] text-canopy-700">
+                  <Compass className="h-4 w-4" />
+                  Farm-to-Cup Traceability
+                </p>
+                <h2 className="mt-2 font-serif text-[clamp(1.65rem,3.4vw,2.25rem)] font-semibold leading-tight tracking-tight text-espresso-950">
+                  Current Harvest Lots Across the Bean Belt
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-espresso-800 sm:text-base">
+                  We share the provenance of our coffees and the stories of the
+                  families who farm them—publishing lot codes, elevations,
+                  cupping scores, and farm-gate details.
+                </p>
+              </div>
+              <Link
+                href="/origins"
+                className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-full border border-espresso-900 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-espresso-950 hover:text-crema-50 md:self-auto"
+              >
+                Explore All Origins
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 self-start rounded-full border border-espresso-900 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-espresso-950 hover:text-crema-50 md:self-auto"
-            >
-              Our Story &amp; Origins
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {farmLots.map((lot) => (
-              <LotTrackerCard key={lot.id} lot={lot} />
-            ))}
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {farmLots.map((lot) => (
+                <LotTrackerCard key={lot.id} lot={lot} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Tampa Wholesale: Churches, Offices & Food Trucks */}
-      <section
-        id="wholesale"
-        className="scroll-mt-24 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
-      >
-        <WholesaleInquiryForm />
-      </section>
+      {/* Prominent On-Page Newsletter Signup Band (Wholesale section removed from Home) */}
+      <NewsletterSignupBand />
     </>
   );
 }

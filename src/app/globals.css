@@ -5,9 +5,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
+    overflow-x: clip;
     @apply bg-crema-50 text-espresso-950 antialiased selection:bg-terracotta-500/20 selection:text-espresso-950;
   }
 }

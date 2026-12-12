@@ -22,6 +22,17 @@ export function enrichOrigin(
 
   return {
     ...origin,
+    id: origin.id || `origin-${origin.slug}`,
+    regionName: origin.region,
+    coordinates: { lat: origin.lat, lng: origin.lng },
+    farmDetails: {
+      altitude: origin.altitudeFt
+        ? `${origin.altitudeFt.toLocaleString()} ft`
+        : undefined,
+      process: origin.process,
+      varietal: origin.variety,
+    },
+    matchingProductIds: origin.squareItemIds,
     distanceToTampaMiles: distanceToTampaMiles(origin.lat, origin.lng),
     products,
     primaryProduct,

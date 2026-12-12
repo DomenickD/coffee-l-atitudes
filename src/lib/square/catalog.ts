@@ -1,4 +1,8 @@
 import rawFixture from "../../../fixtures/square-catalog.json";
+import {
+  MONTHLY_FEATURED_OFFERINGS,
+  MonthlyFeaturedOfferingEntry,
+} from "@/config/siteConfig";
 import { isSquareConfigured, squareFetch } from "./client";
 import {
   fetchSquareInventoryCounts,
@@ -458,6 +462,88 @@ export async function getFeaturedProducts(
   const { products } = await getCatalog();
   const featured = products.filter((p) => p.isFeatured);
   return (featured.length > 0 ? featured : products).slice(0, limit);
+}
+
+export interface ResolvedMonthlyFeaturedItem {
+  slot: MonthlyFeaturedOfferingEntry["slot"];
+  categoryBadge: MonthlyFeaturedOfferingEntry["categoryBadge"];
+  isPlaceholder: boolean;
+  product: NormalizedProduct;
+}
+
+/**
+ * Resolves the strictly 3-slot "This Month's Featured Offering" showcase
+ * (1 Bag of Coffee, 1 Food Special, 1 Drink) against the Square/fixture
+ * catalog, with clean fallback data so the 3-card layout never breaks.
+ */
+export async function getMonthlyFeaturedOfferings(): Promise<
+  ResolvedMonthlyFeaturedItem[]
+> {
+  const { products } = await getCatalog();
+
+  return MONTHLY_FEATURED_OFFERINGS.map((entry) => {
+    const matched = products.find((p) => p.slug === entry.productSlug);
+
+    if (matched) {
+      return {
+        slot: entry.slot,
+        categoryBadge: entry.categoryBadge,
+        isPlaceholder: entry.isPlaceholder,
+        product: {
+          ...matched,
+          name: entry.overrideName || matched.name,
+          description: entry.overrideDescription || matched.description,
+          imageUrl: entry.overrideImageUrl || matched.imageUrl,
+        },
+      };
+    }
+
+    const isCafe = entry.slot !== "coffee_bag";
+    const fallbackProduct: NormalizedProduct = {
+      id: `PLACEHOLDER_${entry.slot.toUpperCase()}`,
+      slug: entry.productSlug,
+      name: entry.overrideName || entry.fallback.name,
+      subtitle: entry.fallback.subtitle,
+      description: entry.overrideDescription || entry.fallback.description,
+      priceCents: entry.fallback.priceCents,
+      imageUrl: entry.overrideImageUrl || entry.fallback.imageUrl,
+      images: [entry.overrideImageUrl || entry.fallback.imageUrl],
+      category: {
+        slug: isCafe ? "cafe-menu" : "bagged-coffee",
+        name: isCafe ? "Café Menu" : "Bagged Coffee",
+      },
+      squareCategoryNames: [],
+      menuSection: isCafe ? entry.categoryBadge : null,
+      roastLevel: entry.fallback.roastLevel,
+      origin: entry.fallback.origin,
+      badge: entry.categoryBadge,
+      tastingNotes: entry.fallback.tastingNotes,
+      isFeatured: true,
+      fulfillmentScope: isCafe ? "PICKUP_ONLY" : "SHIPPABLE",
+      variations: [
+        {
+          id: `VAR_PLACEHOLDER_${entry.slot.toUpperCase()}`,
+          name: isCafe ? "Regular" : "12oz Bag",
+          sku: null,
+          priceCents: entry.fallback.priceCents,
+          currency: "USD",
+          stockQuantity: null,
+          inventoryStatus: "IN_STOCK",
+        },
+      ],
+      modifierLists: [],
+      stockQuantity: null,
+      inventoryStatus: "IN_STOCK",
+      inStock: true,
+    };
+
+    return {
+      slot: entry.slot,
+      categoryBadge: entry.categoryBadge,
+      isPlaceholder: entry.isPlaceholder,
+      product: fallbackProduct,
+    };
+  });
 }
 
 export async function getProductBySlug(

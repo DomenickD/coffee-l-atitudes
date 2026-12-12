@@ -11,6 +11,7 @@ import {
   Phone,
 } from "lucide-react";
 import { getFarmLots } from "@/lib/farm-lots";
+import { CLIENT_CONTENT_SCAFFOLDS } from "@/config/siteConfig";
 import { LotTrackerCard } from "@/components/traceability/LotTrackerCard";
 import {
   STORE_GOOGLE_MAPS_URL,
@@ -32,15 +33,15 @@ export default async function AboutPage() {
   return (
     <div className="pt-20">
       {/* Editorial Story Header */}
-      <section className="bg-espresso-950 py-20 text-crema-50">
+      <section className="bg-espresso-950 py-14 text-crema-50 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.32em] text-crema-300">
+          <p className="font-mono text-xs uppercase tracking-[0.26em] text-crema-300 sm:tracking-[0.32em]">
             From Our Family to Yours • Tampa, Florida
           </p>
-          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 font-serif text-[clamp(1.85rem,4.5vw,3rem)] font-semibold leading-tight tracking-tight text-white">
             30+ Years of Coffee Craftsmanship Across the Bean Belt
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-crema-200/90">
+          <p className="mt-5 text-base leading-relaxed text-crema-200/90 sm:mt-6 sm:text-lg">
             Coffee Latitudes is the culmination of founder James Frank&apos;s
             three decades in the coffee industry—built alongside his wife Olga
             as a welcoming Tampa neighborhood café and specialty micro-roastery.
@@ -50,8 +51,48 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      {/* Meet James & Olga — Founders Intro Scaffold */}
+      <section className="border-b border-crema-200 bg-crema-100/60 py-12 sm:py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
+            <div className="mx-auto max-w-sm overflow-hidden rounded-3xl border border-crema-300 bg-espresso-900 shadow-lg lg:max-w-none">
+              <img
+                src={CLIENT_CONTENT_SCAFFOLDS.aboutUs.foundersImageSrc}
+                alt={CLIENT_CONTENT_SCAFFOLDS.aboutUs.foundersImageAlt}
+                className="aspect-[4/3] w-full object-cover object-top"
+              />
+            </div>
+          </div>
+          <div className="space-y-4 lg:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-[0.26em] text-terracotta-600">
+              {CLIENT_CONTENT_SCAFFOLDS.aboutUs.foundersSubheadline}
+            </p>
+            <h2 className="font-serif text-[clamp(1.65rem,3.5vw,2.35rem)] font-semibold leading-tight text-espresso-950">
+              {CLIENT_CONTENT_SCAFFOLDS.aboutUs.foundersHeadline}
+            </h2>
+            <p className="text-sm leading-relaxed text-espresso-800 sm:text-base">
+              {CLIENT_CONTENT_SCAFFOLDS.aboutUs.foundersBio}
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/shop"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-espresso-950 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
+              >
+                Shop All Coffee
+              </Link>
+              <Link
+                href="/origins"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-espresso-900 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-espresso-950 hover:text-crema-50"
+              >
+                Explore Our Origins
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Quality Craftsmanship & Visit Tampa Café */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-5">
           <div className="space-y-5 lg:col-span-3">
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-terracotta-600">

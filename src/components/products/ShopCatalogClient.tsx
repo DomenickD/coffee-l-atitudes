@@ -190,7 +190,7 @@ export function ShopCatalogClient({
                       page: 1,
                     });
                   }}
-                  className={`rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition ${
+                  className={`min-h-[44px] rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-widest transition sm:min-h-0 sm:px-5 sm:py-2.5 ${
                     isActive
                       ? "bg-espresso-950 text-crema-50 shadow-sm"
                       : "border border-crema-300 bg-white text-espresso-800 hover:border-espresso-900"
@@ -217,7 +217,7 @@ export function ShopCatalogClient({
               placeholder="Search origins, blends, gear..."
               aria-label="Search shop catalog"
               data-testid="shop-search-input"
-              className="w-full rounded-full border border-crema-300 bg-white py-2.5 pl-10 pr-9 text-sm text-espresso-950 placeholder:text-espresso-600/60 focus:border-espresso-900 focus:outline-none"
+              className="min-h-[44px] w-full rounded-full border border-crema-300 bg-white py-2.5 pl-10 pr-10 text-base text-espresso-950 placeholder:text-espresso-600/60 focus:border-espresso-900 focus:outline-none sm:text-sm"
             />
             {searchQuery && (
               <button
@@ -266,7 +266,7 @@ export function ShopCatalogClient({
                           page: 1,
                         });
                       }}
-                      className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition ${
+                      className={`min-h-[40px] rounded-full px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider transition sm:min-h-0 sm:py-1.5 ${
                         isActive
                           ? "bg-terracotta-600 text-white"
                           : "bg-crema-100 text-espresso-800 hover:bg-crema-200"
@@ -304,7 +304,7 @@ export function ShopCatalogClient({
                         page: 1,
                       });
                     }}
-                    className="rounded-full border border-crema-300 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-espresso-900 focus:border-espresso-900 focus:outline-none"
+                    className="min-h-[44px] rounded-full border border-crema-300 bg-white px-3.5 py-2 text-base font-semibold text-espresso-900 focus:border-espresso-900 focus:outline-none sm:min-h-0 sm:py-1.5 sm:text-[11px] sm:uppercase sm:tracking-wider"
                   >
                     <option value="all">Origin: All</option>
                     <optgroup label="By Region">

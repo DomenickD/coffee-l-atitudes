@@ -54,13 +54,13 @@ export default async function MenuPage() {
       {/* Page Banner */}
       <section
         id="pickup"
-        className="scroll-mt-24 bg-espresso-950 py-16 text-crema-50"
+        className="scroll-mt-24 bg-espresso-950 py-12 text-crema-50 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-crema-300">
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-crema-300 sm:tracking-[0.3em]">
             Tampa Neighborhood Café &amp; Roastery • Local Pick-Up Bar
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-2 font-serif text-[clamp(1.85rem,4.5vw,3rem)] font-semibold leading-tight tracking-tight text-white">
             Café Menu &amp; Local Pick-Up
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-crema-200/85">
@@ -119,7 +119,7 @@ export default async function MenuPage() {
               <a
                 key={section.slug}
                 href={`#${section.slug}`}
-                className="whitespace-nowrap rounded-full border border-crema-300 bg-white px-4 py-1.5 text-xs font-semibold text-espresso-900 transition hover:border-espresso-950 hover:bg-espresso-950 hover:text-crema-50"
+                className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border border-crema-300 bg-white px-4 py-2 text-xs font-semibold text-espresso-900 transition hover:border-espresso-950 hover:bg-espresso-950 hover:text-crema-50 sm:min-h-0 sm:py-1.5"
               >
                 {section.title} ({section.items.length})
               </a>

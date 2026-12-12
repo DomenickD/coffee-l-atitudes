@@ -94,7 +94,7 @@ export function WholesaleInquiryForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Grace Fellowship / Tampa Tech Co."
-            className="mt-1.5 w-full rounded-xl border border-white/15 bg-espresso-900/90 px-4 py-2.5 text-sm text-white placeholder:text-crema-200/45 focus:border-crema-300 focus:outline-none"
+            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-espresso-900/90 px-4 py-2.5 text-base text-white placeholder:text-crema-200/45 focus:border-crema-300 focus:outline-none sm:text-sm"
           />
         </div>
 
@@ -113,7 +113,7 @@ export function WholesaleInquiryForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@organization.com"
-              className="mt-1.5 w-full rounded-xl border border-white/15 bg-espresso-900/90 px-4 py-2.5 text-sm text-white placeholder:text-crema-200/45 focus:border-crema-300 focus:outline-none"
+              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-espresso-900/90 px-4 py-2.5 text-base text-white placeholder:text-crema-200/45 focus:border-crema-300 focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -128,7 +128,7 @@ export function WholesaleInquiryForm() {
               id="wholesale-type"
               value={orgType}
               onChange={(e) => setOrgType(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-white/15 bg-espresso-900/90 px-4 py-2.5 text-sm text-white focus:border-crema-300 focus:outline-none"
+              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-espresso-900/90 px-4 py-2.5 text-base text-white focus:border-crema-300 focus:outline-none sm:text-sm"
             >
               <option value="Church">Church / Ministry</option>
               <option value="Office">Office / Workplace</option>

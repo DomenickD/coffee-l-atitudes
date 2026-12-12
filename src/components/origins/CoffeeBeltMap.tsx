@@ -54,7 +54,7 @@ export function CoffeeBeltMap({
         data-testid="coffee-belt-map"
         className="relative overflow-hidden rounded-3xl border border-crema-300/30 bg-espresso-950 shadow-2xl"
       >
-        <div className="relative aspect-[2/1] w-full">
+        <div className="relative aspect-[2/1] w-full touch-pan-y">
           <WorldMapSvg
             origins={origins}
             selectedSlug={selectedSlug}
@@ -105,12 +105,12 @@ export function CoffeeBeltMap({
                     onMouseLeave={() => setHoveredSlug(null)}
                     onFocus={() => setHoveredSlug(origin.slug)}
                     onBlur={() => setHoveredSlug(null)}
-                    className="group relative flex h-6 w-6 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-crema-100 focus:ring-offset-2 focus:ring-offset-espresso-950 sm:h-7 sm:w-7"
+                    className="group relative flex h-9 w-9 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-crema-100 focus:ring-offset-2 focus:ring-offset-espresso-950 sm:h-10 sm:w-10"
                   >
                     {isSelected && (
                       <span
                         aria-hidden="true"
-                        className="hotspot-pulse-ring pointer-events-none absolute inset-0 rounded-full border-2 border-terracotta-400"
+                        className="hotspot-pulse-ring pointer-events-none absolute inset-1 rounded-full border-2 border-terracotta-400"
                       />
                     )}
                     <span
@@ -126,13 +126,11 @@ export function CoffeeBeltMap({
                     />
                   </button>
 
-                  {/* Hover / Focus Tooltip */}
+                  {/* Hover / Focus Tooltip (Desktop only; mobile opens bottom sheet on tap) */}
                   {(isHovered || isSelected) && (
                     <div
                       role="tooltip"
-                      className={`pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/15 bg-espresso-950/95 px-2.5 py-1 text-[11px] font-medium text-crema-50 shadow-lg backdrop-blur-sm ${
-                        isSelected ? "hidden sm:block" : ""
-                      }`}
+                      className="pointer-events-none absolute bottom-full left-1/2 z-40 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/15 bg-espresso-950/95 px-2.5 py-1 text-[11px] font-medium text-crema-50 shadow-lg backdrop-blur-sm sm:block"
                     >
                       <span className="font-semibold text-white">
                         {origin.country}
@@ -270,9 +268,9 @@ function OriginCardContent({
           onClick={onClose}
           aria-label="Close origin card"
           data-testid="origin-card-close"
-          className="rounded-full p-1.5 text-espresso-700 transition hover:bg-crema-200 hover:text-espresso-950"
+          className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-espresso-700 transition hover:bg-crema-200 hover:text-espresso-950"
         >
-          <X className="h-4 w-4" />
+          <X className="h-5 w-5" />
         </button>
       </div>
 

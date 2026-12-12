@@ -1,31 +1,171 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Coffee Latitudes 2.0 — Headless Square Storefront E2E", () => {
-  test("Hero: 5 pointing owner images switch to match each of the 5 clock menu options", async ({
+  test("Pass 1 Home: Compact 3-CTA pointing hero, Why Coffee Latitudes, 3-slot Featured Offering, no Wholesale, prominent Newsletter & interactive map pin", async ({
     page,
   }) => {
+    const consoleErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => consoleErrors.push(err.message));
+
     await page.goto("/");
 
-    const stage = page.getByTestId("hero-owner-stage");
-    await expect(stage).toBeVisible();
+    // 1. Compact hero with 3 pointing CTAs
+    const hero = page.getByTestId("hero-pointing-stage");
+    await expect(hero).toBeVisible();
+    await expect(page.getByTestId("hero-owner-stage")).toBeVisible();
 
-    const clockMap = [
-      { id: "order-pickup", clock: "10oclock" },
-      { id: "cafe-menu", clock: "1oclock" },
-      { id: "merch", clock: "4oclock" },
-      { id: "learn-about-us", clock: "6oclock" },
-      { id: "bagged-coffee", clock: "8oclock" },
+    const shopCta = page.getByTestId("hero-cta-shop-all-coffee");
+    const pickupCta = page.getByTestId("hero-cta-order-local-pickup");
+    const aboutCta = page.getByTestId("hero-cta-about-us");
+    await expect(shopCta).toBeVisible();
+    await expect(pickupCta).toBeVisible();
+    await expect(aboutCta).toBeVisible();
+    await expect(shopCta).toHaveAttribute("href", "/shop");
+    await expect(pickupCta).toHaveAttribute("href", "/menu#pickup");
+    await expect(aboutCta).toHaveAttribute("href", "/about");
+
+    // On desktop 1440x900, hero height stays compact near/above the fold (< 760px)
+    const viewport = page.viewportSize();
+    if (viewport && viewport.width >= 1024) {
+      const box = await hero.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeLessThan(760);
+    }
+
+    // 2. "Why Coffee Latitudes" section present
+    await expect(page.getByTestId("why-coffee-latitudes-section")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Why Coffee Latitudes" })
+    ).toBeVisible();
+
+    // 3. "This Month's Featured Offering" displays strictly 3 cards (Coffee Bag, Food Special, Drink)
+    const featuredSection = page.getByTestId("monthly-featured-section");
+    await expect(featuredSection).toBeVisible();
+    await expect(
+      featuredSection.getByRole("heading", {
+        name: "This Month's Featured Offering",
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByTestId("monthly-featured-grid").locator("article")
+    ).toHaveCount(3);
+    await expect(page.getByTestId("featured-slot-badge-coffee_bag")).toHaveText(
+      "Coffee Bag"
+    );
+    await expect(
+      page.getByTestId("featured-slot-badge-food_special")
+    ).toHaveText("Food Special");
+    await expect(page.getByTestId("featured-slot-badge-beverage")).toHaveText(
+      "Drink"
+    );
+
+    // 4. Wholesale section removed from Home & wholesale link hidden in Footer by default
+    await expect(page.locator("#wholesale")).toHaveCount(0);
+    await expect(page.getByTestId("footer-wholesale-link")).toHaveCount(0);
+
+    // 5. Prominent on-page Newsletter Signup band validates & submits
+    const newsletterSection = page.getByTestId("home-newsletter-section");
+    await expect(newsletterSection).toBeVisible();
+    await page.getByTestId("home-newsletter-input").fill("not-an-email");
+    await page.getByTestId("home-newsletter-submit").click();
+    await expect(page.getByTestId("home-newsletter-message")).toContainText(
+      /valid email/i
+    );
+
+    await page.getByTestId("home-newsletter-input").fill("olga@coffeelatitudes.com");
+    await page.getByTestId("home-newsletter-submit").click();
+    await expect(page.getByTestId("home-newsletter-message")).toContainText(
+      /Welcome/i
+    );
+
+    // 6. Interactive map pin on Home navigates directly to matching Origin page
+    const homePin = page.getByTestId("home-map-pin-nicaragua-josefina-mario");
+    await expect(homePin).toBeVisible();
+    await homePin.click();
+    await expect(page).toHaveURL(/\/origins\/nicaragua-josefina-mario/);
+    await expect(page.getByTestId("origin-story-body")).toBeVisible();
+
+    // 7. Hero "About Us" button resolves to /about without 404
+    await page.goto("/");
+    await page.getByTestId("hero-cta-about-us").click();
+    await expect(page).toHaveURL(/\/about/);
+    await expect(
+      page.getByRole("heading", { name: /Meet James & Olga/i })
+    ).toBeVisible();
+
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test("Pass 1 Mobile Audit (375x812): Zero horizontal overflow, smooth nav drawer & >= 16px mobile inputs across all routes", async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => consoleErrors.push(err.message));
+
+    await page.setViewportSize({ width: 375, height: 812 });
+
+    const routes = [
+      "/",
+      "/menu",
+      "/shop",
+      "/origins",
+      "/origins/nicaragua-josefina-mario",
+      "/about",
+      "/events",
     ];
 
-    for (const item of clockMap) {
-      const btn = page.getByTestId(`hero-hotspot-${item.id}`);
-      await expect(btn).toBeVisible();
-      await btn.focus();
-      await expect(stage).toHaveAttribute("data-active-clock", item.clock);
-      await expect(
-        page.getByTestId(`hero-photo-${item.clock}`)
-      ).toHaveAttribute("data-visible", "true");
+    for (const route of routes) {
+      await page.goto(route);
+      await page.waitForLoadState("networkidle");
+
+      const overflow = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      }));
+      expect(
+        overflow.scrollWidth,
+        `Horizontal overflow detected on ${route}: scrollWidth=${overflow.scrollWidth}, innerWidth=${overflow.innerWidth}`
+      ).toBeLessThanOrEqual(overflow.innerWidth);
     }
+
+    // Verify mobile nav drawer opens, has >= 44px tap targets, and closes on outside tap
+    await page.goto("/");
+    const toggle = page.getByTestId("mobile-menu-toggle");
+    await expect(toggle).toBeVisible();
+    const toggleBox = await toggle.boundingBox();
+    expect(toggleBox!.width).toBeGreaterThanOrEqual(44);
+    expect(toggleBox!.height).toBeGreaterThanOrEqual(44);
+
+    await toggle.click();
+    const mobileNav = page.getByTestId("mobile-nav");
+    await expect(mobileNav).toBeVisible();
+
+    const firstNavLinkBox = await mobileNav.locator("a").first().boundingBox();
+    expect(firstNavLinkBox!.height).toBeGreaterThanOrEqual(44);
+
+    // Click dimmed backdrop outside nav to close
+    await page.getByTestId("mobile-nav-backdrop").click({ position: { x: 180, y: 400 } });
+    await expect(mobileNav).toBeHidden();
+
+    // Verify newsletter & shop inputs use >= 16px font-size to prevent iOS auto-zoom
+    const homeInputFontSize = await page
+      .getByTestId("home-newsletter-input")
+      .evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
+    expect(homeInputFontSize).toBeGreaterThanOrEqual(16);
+
+    await page.goto("/shop");
+    const searchFontSize = await page
+      .getByTestId("shop-search-input")
+      .evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
+    expect(searchFontSize).toBeGreaterThanOrEqual(16);
+
+    expect(consoleErrors).toEqual([]);
   });
 
   test("Phase 0: Solid dark header, real logo, clean footer without dev links, and single active nav", async ({

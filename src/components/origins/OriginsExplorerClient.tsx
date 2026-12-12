@@ -52,6 +52,24 @@ export function OriginsExplorerClient({ origins }: OriginsExplorerClientProps) {
     }
   }, [initialSlug]);
 
+  // Also support `/origins#<slug>` hash routing: select & highlight matching card
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hashSlug = window.location.hash.replace(/^#/, "").trim();
+      if (!hashSlug) return;
+      if (origins.some((o) => o.slug === hashSlug)) {
+        setSelectedSlug(hashSlug);
+        const card = document.getElementById(hashSlug);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, [origins]);
+
   const filteredOrigins = useMemo(() => {
     if (activeContinent === "all") return origins;
     return origins.filter((o) => o.continent === activeContinent);
@@ -108,7 +126,7 @@ export function OriginsExplorerClient({ origins }: OriginsExplorerClientProps) {
                       setSelectedSlug(null);
                     }
                   }}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition ${
+                  className={`min-h-[44px] rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:min-h-0 ${
                     active
                       ? "bg-espresso-950 text-crema-50 shadow-sm"
                       : "border border-crema-300 bg-white text-espresso-800 hover:border-espresso-900"
@@ -129,8 +147,9 @@ export function OriginsExplorerClient({ origins }: OriginsExplorerClientProps) {
             return (
               <article
                 key={origin.slug}
+                id={origin.slug}
                 data-testid={`origin-list-card-${origin.slug}`}
-                className={`flex flex-col rounded-2xl border bg-white p-6 shadow-sm transition ${
+                className={`flex scroll-mt-28 flex-col rounded-2xl border bg-white p-5 shadow-sm transition sm:p-6 ${
                   isSelected
                     ? "border-terracotta-500 ring-2 ring-terracotta-500/25"
                     : "border-crema-200 hover:shadow-md"

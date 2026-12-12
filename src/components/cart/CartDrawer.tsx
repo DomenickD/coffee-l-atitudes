@@ -213,7 +213,7 @@ export function CartDrawer() {
         className="relative z-10 flex h-full w-full max-w-md flex-col bg-crema-50 text-espresso-950 shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-crema-200 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-crema-200 px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-terracotta-600" />
             <h2 className="font-serif text-xl font-semibold tracking-tight">
@@ -226,7 +226,7 @@ export function CartDrawer() {
             onClick={closeCart}
             aria-label="Close bag"
             data-testid="cart-close-button"
-            className="rounded-full p-2 text-espresso-700 transition hover:bg-crema-200/70 hover:text-espresso-950 focus:outline-none focus:ring-2 focus:ring-espresso-900"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-espresso-700 transition hover:bg-crema-200/70 hover:text-espresso-950 focus:outline-none focus:ring-2 focus:ring-espresso-900"
           >
             <X className="h-5 w-5" />
           </button>
@@ -393,7 +393,7 @@ export function CartDrawer() {
         {items.length > 0 && (
           <form
             onSubmit={handleCheckout}
-            className="max-h-[58vh] space-y-3.5 overflow-y-auto border-t border-crema-200 bg-crema-100/85 px-6 py-4"
+            className="max-h-[58vh] space-y-3.5 overflow-y-auto border-t border-crema-200 bg-crema-100/85 px-4 py-4 sm:px-6"
           >
             {/* Fulfillment Toggle */}
             <div>
@@ -406,7 +406,7 @@ export function CartDrawer() {
                   onClick={() => setFulfillmentType("PICKUP")}
                   data-testid="fulfillment-pickup"
                   aria-pressed={fulfillmentType === "PICKUP"}
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                     fulfillmentType === "PICKUP"
                       ? "border-espresso-950 bg-espresso-950 text-crema-50"
                       : "border-crema-300 bg-white text-espresso-800 hover:border-espresso-700"
@@ -420,7 +420,7 @@ export function CartDrawer() {
                   onClick={() => setFulfillmentType("SHIPPING")}
                   data-testid="fulfillment-shipping"
                   aria-pressed={fulfillmentType === "SHIPPING"}
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                     fulfillmentType === "SHIPPING"
                       ? "border-espresso-950 bg-espresso-950 text-crema-50"
                       : "border-crema-300 bg-white text-espresso-800 hover:border-espresso-700"
@@ -493,7 +493,7 @@ export function CartDrawer() {
                     id="checkout-pickup-time"
                     value={pickupTime}
                     onChange={(e) => setPickupTime(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-crema-300 bg-crema-50 px-2.5 py-1.5 text-xs font-medium text-espresso-950 focus:border-canopy-700 focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full rounded-lg border border-crema-300 bg-crema-50 px-3 py-2 text-base font-medium text-espresso-950 focus:border-canopy-700 focus:outline-none sm:min-h-0 sm:py-1.5 sm:text-xs"
                   >
                     {PICKUP_TIME_OPTIONS.map((slot) => (
                       <option key={slot} value={slot}>
@@ -553,7 +553,7 @@ export function CartDrawer() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="James Frank"
-                  className="mt-1 w-full rounded-lg border border-crema-300 bg-white px-3 py-1.5 text-sm text-espresso-950 placeholder:text-espresso-600/50 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700"
+                  className="mt-1 min-h-[44px] w-full rounded-lg border border-crema-300 bg-white px-3 py-2 text-base text-espresso-950 placeholder:text-espresso-600/50 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700 sm:min-h-0 sm:py-1.5 sm:text-sm"
                 />
               </div>
 
@@ -572,7 +572,7 @@ export function CartDrawer() {
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-1 w-full rounded-lg border border-crema-300 bg-white px-3 py-1.5 text-sm text-espresso-950 placeholder:text-espresso-600/50 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700"
+                  className="mt-1 min-h-[44px] w-full rounded-lg border border-crema-300 bg-white px-3 py-2 text-base text-espresso-950 placeholder:text-espresso-600/50 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700 sm:min-h-0 sm:py-1.5 sm:text-sm"
                 />
               </div>
             </div>
@@ -591,7 +591,7 @@ export function CartDrawer() {
                 value={pickupNotes}
                 onChange={(e) => setPickupNotes(e.target.value)}
                 placeholder="Extra hot, leave at front desk..."
-                className="mt-1 w-full rounded-lg border border-crema-300 bg-white px-3 py-1.5 text-sm text-espresso-950 placeholder:text-espresso-600/50 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-crema-300 bg-white px-3 py-2 text-base text-espresso-950 placeholder:text-espresso-600/50 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700 sm:min-h-0 sm:py-1.5 sm:text-sm"
               />
             </div>
 

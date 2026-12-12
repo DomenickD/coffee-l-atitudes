@@ -206,7 +206,7 @@ export function OriginBuyBox({
               }));
               setValidationError(null);
             }}
-            className="mt-1.5 w-full rounded-xl border border-crema-300 bg-crema-50 px-3 py-2.5 text-xs font-medium text-espresso-950 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700"
+            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-crema-300 bg-crema-50 px-3 py-2.5 text-base font-medium text-espresso-950 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700 sm:text-xs"
           >
             <option value="">
               {list.required

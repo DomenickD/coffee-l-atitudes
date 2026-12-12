@@ -3,6 +3,7 @@ import { NormalizedProduct } from "@/lib/square/types";
 export type OriginContinent = "africa" | "americas" | "asia-arabia";
 
 export interface Origin {
+  id?: string;
   slug: string;
   squareItemIds: string[];
   country: string;
@@ -36,7 +37,18 @@ export interface ParsedSquareOriginFields {
   certifications?: string[];
 }
 
+export interface OriginFarmDetails {
+  altitude?: string;
+  process?: string;
+  varietal?: string[];
+}
+
 export interface EnrichedOrigin extends Origin {
+  id: string;
+  regionName: string;
+  coordinates: { lat: number; lng: number };
+  farmDetails: OriginFarmDetails;
+  matchingProductIds: string[];
   distanceToTampaMiles: number;
   products: NormalizedProduct[];
   primaryProduct: NormalizedProduct | null;

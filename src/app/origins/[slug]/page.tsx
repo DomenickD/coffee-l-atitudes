@@ -87,7 +87,7 @@ export default async function OriginStoryPage({
                 <Compass className="h-4 w-4 text-terracotta-400" />
                 {origin.country} • {origin.region}
               </p>
-              <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              <h1 className="mt-3 font-serif text-[clamp(1.85rem,4.5vw,3rem)] font-semibold leading-tight tracking-tight text-white">
                 {origin.storyHeadline || `${origin.region}, ${origin.country}`}
               </h1>
               {origin.producer && (
@@ -258,14 +258,39 @@ export default async function OriginStoryPage({
             )}
           </div>
 
-          {/* Right Column: Buy Box */}
+          {/* Right Column: Buy Box + Additional Matching Products */}
           <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
+            <div className="space-y-5 lg:sticky lg:top-28">
               <OriginBuyBox
                 product={origin.primaryProduct}
                 isOutOfSeason={origin.isOutOfSeason}
                 originName={`${origin.region}, ${origin.country}`}
               />
+
+              {origin.products.length > 1 && (
+                <div className="rounded-2xl border border-crema-200 bg-crema-100/70 p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-canopy-700">
+                    Also Roasted from {origin.region}
+                  </p>
+                  <ul className="mt-3 space-y-2">
+                    {origin.products
+                      .filter((p) => p.id !== origin.primaryProduct?.id)
+                      .map((p) => (
+                        <li key={p.id}>
+                          <Link
+                            href={`/shop/${p.slug}`}
+                            className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-crema-200 bg-white px-4 py-2.5 text-sm font-semibold text-espresso-950 transition hover:border-espresso-900"
+                          >
+                            <span className="truncate">{p.name}</span>
+                            <span className="whitespace-nowrap font-mono text-xs text-terracotta-600">
+                              View →
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
         </div>

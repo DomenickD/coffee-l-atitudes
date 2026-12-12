@@ -12,6 +12,12 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
+    rules: {
+      // App configures `images: { unoptimized: true }` and renders SVG/Square catalog images directly
+      "@next/next/no-img-element": "off",
+    },
+  },
+  {
     ignores: [".next/**", "node_modules/**", "playwright-report/**", "test-results/**"],
   },
 ];

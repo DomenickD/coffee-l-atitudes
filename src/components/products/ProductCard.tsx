@@ -12,9 +12,17 @@ import { NormalizedProduct } from "@/lib/square/types";
 
 interface ProductCardProps {
   product: NormalizedProduct;
+  /** Optional featured slot badge (e.g. "Coffee Bag", "Food Special", "Drink") */
+  featuredCategoryBadge?: string;
+  /** Optional slot test id metadata for monthly featured showcase */
+  featuredSlot?: string;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({
+  product,
+  featuredCategoryBadge,
+  featuredSlot,
+}: ProductCardProps) {
   const { addItem } = useCart();
 
   const defaultVarIdx = Math.max(
@@ -95,7 +103,12 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article
-      data-testid={`product-card-${product.slug}`}
+      data-testid={
+        featuredSlot
+          ? `monthly-featured-card-${featuredSlot}`
+          : `product-card-${product.slug}`
+      }
+      data-product-slug={product.slug}
       className="flex flex-col overflow-hidden rounded-2xl border border-crema-200 bg-white shadow-sm transition hover:shadow-md"
     >
       <Link
@@ -112,6 +125,14 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {/* Top-left badges */}
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          {featuredCategoryBadge && (
+            <span
+              data-testid={`featured-slot-badge-${featuredSlot || product.slug}`}
+              className="rounded-full bg-canopy-800/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-crema-50 shadow-sm backdrop-blur-sm"
+            >
+              {featuredCategoryBadge}
+            </span>
+          )}
           {isSoldOut ? (
             <span
               data-testid={`sold-out-badge-${product.slug}`}
@@ -129,7 +150,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 ? ` • ${selectedVariation.stockQuantity} left`
                 : ""}
             </span>
-          ) : product.badge ? (
+          ) : product.badge && !featuredCategoryBadge ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-espresso-950/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-crema-200 backdrop-blur-sm">
               <Sparkles className="h-3 w-3 text-crema-300" />
               {product.badge}
@@ -207,7 +228,7 @@ export function ProductCard({ product }: ProductCardProps) {
                       onClick={() => setSelectedVarIdx(idx)}
                       aria-pressed={active}
                       data-testid={`variation-${product.slug}-${idx}`}
-                      className={`flex-1 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                      className={`min-h-[40px] flex-1 whitespace-nowrap rounded-lg border px-2.5 py-2 text-xs font-semibold transition sm:min-h-0 sm:py-1.5 ${
                         active
                           ? "border-espresso-950 bg-espresso-950 text-crema-50"
                           : vSoldOut
@@ -251,7 +272,7 @@ export function ProductCard({ product }: ProductCardProps) {
                     }));
                     setValidationError(null);
                   }}
-                  className={`mt-1 w-full rounded-lg border bg-crema-50 px-3 py-2 text-xs font-medium text-espresso-950 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700 ${
+                  className={`mt-1 min-h-[44px] w-full rounded-lg border bg-crema-50 px-3 py-2 text-base font-medium text-espresso-950 focus:border-canopy-700 focus:outline-none focus:ring-1 focus:ring-canopy-700 sm:min-h-0 sm:text-xs ${
                     validationError && list.required && !selectedModifiers[list.id]
                       ? "border-terracotta-600 ring-1 ring-terracotta-600"
                       : "border-crema-300"
@@ -292,7 +313,7 @@ export function ProductCard({ product }: ProductCardProps) {
               disabled={isSoldOut}
               onClick={handleAddToCart}
               data-testid={`add-to-cart-${product.slug}`}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-espresso-950 px-4 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800 disabled:cursor-not-allowed disabled:bg-espresso-700/40 disabled:text-espresso-800/60"
+              className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-espresso-950 px-4 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800 disabled:cursor-not-allowed disabled:bg-espresso-700/40 disabled:text-espresso-800/60"
             >
               {isSoldOut ? (
                 "Sold Out"

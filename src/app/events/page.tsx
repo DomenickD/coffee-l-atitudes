@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Calendar, Clock, ExternalLink, MapPin, Sparkles } from "lucide-react";
+import { HOME_CONFIG } from "@/config/siteConfig";
 import {
   STORE_ADDRESS,
   STORE_GOOGLE_MAPS_URL,
@@ -166,14 +167,16 @@ export default function EventsPage() {
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
-              href="/#wholesale"
-              className="rounded-full bg-espresso-950 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
+              href={HOME_CONFIG.showWholesaleHomeSection ? "/#wholesale" : "/#contact"}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-espresso-950 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
             >
-              Wholesale &amp; Event Inquiry
+              {HOME_CONFIG.showWholesaleHomeSection
+                ? "Wholesale & Event Inquiry"
+                : "Contact Us for Events"}
             </Link>
             <Link
               href="/menu#pickup"
-              className="rounded-full border border-espresso-900 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-espresso-950 hover:text-crema-50"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-espresso-900 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-espresso-950 hover:text-crema-50"
             >
               Order Local Pick-Up
             </Link>
