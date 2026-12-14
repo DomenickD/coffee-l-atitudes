@@ -103,13 +103,15 @@ export function ProductCard({
 
   return (
     <article
+      id={product.category.slug === "cafe-menu" ? `drink-${product.slug}` : undefined}
+      tabIndex={-1}
       data-testid={
         featuredSlot
           ? `monthly-featured-card-${featuredSlot}`
           : `product-card-${product.slug}`
       }
       data-product-slug={product.slug}
-      className="flex flex-col overflow-hidden rounded-2xl border border-crema-200 bg-white shadow-sm transition hover:shadow-md"
+      className="flex scroll-mt-40 flex-col overflow-hidden rounded-2xl target:ring-2 target:ring-terracotta-600 target:ring-offset-4 border border-crema-200 bg-white shadow-sm transition hover:shadow-md"
     >
       <Link
         href={detailHref}

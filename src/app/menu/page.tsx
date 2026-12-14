@@ -1,3 +1,6 @@
+import { MenuJump } from "@/components/MenuJump";
+import { DrinkFinder } from "@/components/DrinkFinder";
+import { menuDrinks } from "@/lib/drinks";
 import React from "react";
 import {
   Clock,
@@ -47,14 +50,15 @@ function sectionSubtitle(title: string): string {
 }
 
 export default async function MenuPage() {
-  const { sections } = await getCafeMenuProducts();
+  const { sections, products } = await getCafeMenuProducts();
+  const drinks = menuDrinks(products);
 
   return (
     <div className="pt-20">
       {/* Page Banner */}
       <section
         id="pickup"
-        className="scroll-mt-24 bg-espresso-950 py-12 text-crema-50 sm:py-16"
+        className="scroll-mt-24 roastery-wall bg-espresso-950 py-7 text-crema-50 sm:py-10"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-crema-300 sm:tracking-[0.3em]">
@@ -64,18 +68,16 @@ export default async function MenuPage() {
             Café Menu &amp; Local Pick-Up
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-crema-200/85">
-            House-roasted specialty espresso, authentic Tampa Cuban coffee,
-            hand-poured single origins, hot breakfast sandwiches on imported NY
-            bagels, signature lunch subs, and house-baked pastries. Order ahead
-            for counter pick-up.
+            From a morning cortado to a pressed sub at lunch, order ahead and
+            pick up at our Tampa café.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 text-xs text-crema-200">
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-crema-200">
             <a
               href={STORE_GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 transition hover:border-crema-300 hover:text-white"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 transition hover:border-crema-300 hover:text-white"
             >
               <MapPin className="h-4 w-4 text-crema-300" />
               <span className="underline decoration-crema-400/50 underline-offset-2">
@@ -83,26 +85,26 @@ export default async function MenuPage() {
               </span>
               <ExternalLink className="h-3 w-3 opacity-80" />
             </a>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2">
+            <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2">
               <Clock className="h-4 w-4 text-crema-300" />
               Mon–Fri 7am–6pm • Sat 8am–5pm • Sun 9am–5pm
             </span>
             <a
               href={STORE_PHONE_HREF}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 transition hover:border-crema-300 hover:text-white"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 transition hover:border-crema-300 hover:text-white"
             >
               <Phone className="h-4 w-4 text-crema-300" />
               {STORE_PHONE}
             </a>
             <a
-              href="https://www.coffeelatitudes.com/cafe-menu"
+              href="https://www.coffeelatitudes.com/uploads/b/dd23eea0-f8c4-11ed-9262-fb268d373e01/81be7930-b33f-11ef-a7e9-1f75202ee1b2.pdf"
               target="_blank"
               rel="noopener noreferrer"
               data-testid="download-pdf-menu-link"
-              className="inline-flex items-center gap-2 rounded-full border border-crema-300/40 bg-terracotta-600/90 px-4 py-2 font-semibold text-white transition hover:bg-terracotta-500"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-crema-300/40 bg-terracotta-600/90 px-4 py-2 font-semibold text-white transition hover:bg-terracotta-500"
             >
               <FileDown className="h-4 w-4" />
-              Download PDF Menu
+              View Café Menu (PDF)
             </a>
           </div>
         </div>
@@ -112,14 +114,20 @@ export default async function MenuPage() {
       {sections.length > 0 && (
         <div className="sticky top-20 z-30 border-b border-crema-200 bg-crema-50/95 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
-            <span className="mr-1 whitespace-nowrap font-mono text-[11px] uppercase tracking-widest text-espresso-600">
+            <span className="mr-1 hidden xl:inline whitespace-nowrap font-mono text-[11px] uppercase tracking-widest text-espresso-600">
               Jump to:
             </span>
+            {drinks.length > 0 && (
+              <a href="#drink-finder" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-canopy-800 px-4 text-xs font-semibold text-white">
+                <Sparkles size={15} /> Find your drink
+              </a>
+            )}
+            <MenuJump sections={sections.map(({ slug, title }) => ({ slug, title }))} />
             {sections.map((section) => (
               <a
                 key={section.slug}
                 href={`#${section.slug}`}
-                className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border border-crema-300 bg-white px-4 py-2 text-xs font-semibold text-espresso-900 transition hover:border-espresso-950 hover:bg-espresso-950 hover:text-crema-50 sm:min-h-0 sm:py-1.5"
+                className="hidden xl:inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-crema-300 bg-white px-4 py-2 text-xs font-semibold text-espresso-900 transition hover:border-espresso-950 hover:bg-espresso-950 hover:text-crema-50 sm:py-1.5"
               >
                 {section.title} ({section.items.length})
               </a>
@@ -127,6 +135,8 @@ export default async function MenuPage() {
           </div>
         </div>
       )}
+
+      <DrinkFinder drinks={drinks} />
 
       {/* Dynamic Square Café Sections */}
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -136,7 +146,7 @@ export default async function MenuPage() {
               key={section.slug}
               id={section.slug}
               data-testid={`menu-section-${section.slug}`}
-              className={`scroll-mt-36 ${
+              className={`scroll-mt-40 ${
                 idx > 0 ? "border-t border-crema-200 pt-14" : ""
               }`}
             >

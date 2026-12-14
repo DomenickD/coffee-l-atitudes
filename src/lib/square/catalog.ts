@@ -476,10 +476,10 @@ export interface ResolvedMonthlyFeaturedItem {
  * (1 Bag of Coffee, 1 Food Special, 1 Drink) against the Square/fixture
  * catalog, with clean fallback data so the 3-card layout never breaks.
  */
-export async function getMonthlyFeaturedOfferings(): Promise<
+export async function getMonthlyFeaturedOfferings(catalog?: NormalizedProduct[]): Promise<
   ResolvedMonthlyFeaturedItem[]
 > {
-  const { products } = await getCatalog();
+  const products = catalog ?? (await getCatalog()).products;
 
   return MONTHLY_FEATURED_OFFERINGS.map((entry) => {
     const matched = products.find((p) => p.slug === entry.productSlug);

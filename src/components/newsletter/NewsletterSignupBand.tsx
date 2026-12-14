@@ -16,7 +16,7 @@ export function NewsletterSignupBand() {
       data-testid="home-newsletter-section"
       className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
     >
-      <div className="relative overflow-hidden rounded-3xl border border-espresso-800 bg-espresso-950 px-6 py-10 text-crema-50 shadow-xl sm:px-10 sm:py-12 lg:px-14">
+      <div className="roastery-wall relative overflow-hidden rounded-3xl border border-espresso-800 bg-espresso-950 px-6 py-10 text-crema-50 shadow-xl sm:px-10 sm:py-12 lg:px-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-terracotta-500/20 blur-3xl"
@@ -36,7 +36,7 @@ export function NewsletterSignupBand() {
               id="home-newsletter-heading"
               className="mt-3 font-serif text-[clamp(1.65rem,3.6vw,2.5rem)] font-semibold leading-tight tracking-tight text-white"
             >
-              Stay in the Loop with Fresh Roasts &amp; Monthly Specials
+              Fresh roasts in your inbox
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-crema-200/85 sm:text-base">
               Be the first to know when rare single-origin micro-lots drop,

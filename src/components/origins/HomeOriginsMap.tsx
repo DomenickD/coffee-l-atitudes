@@ -9,6 +9,7 @@ import { WorldMapSvg } from "./WorldMapSvg";
 
 interface HomeOriginsMapProps {
   origins: EnrichedOrigin[];
+  embedded?: boolean;
 }
 
 /**
@@ -17,7 +18,7 @@ interface HomeOriginsMapProps {
  * matching coffees (`/origins/<slug>`). Uses >=36px touch targets and
  * `touch-pan-y` so mobile scrolling is never trapped.
  */
-export function HomeOriginsMap({ origins }: HomeOriginsMapProps) {
+export function HomeOriginsMap({ origins, embedded }: HomeOriginsMapProps) {
   const defaultSlug =
     origins.find((o) => o.featured)?.slug || origins[0]?.slug || null;
   const [activeSlug, setActiveSlug] = useState<string | null>(defaultSlug);
@@ -60,7 +61,7 @@ export function HomeOriginsMap({ origins }: HomeOriginsMapProps) {
                       : "z-10 hover:z-30"
                 }`}
               >
-                <Link
+                <Link target={embedded ? "_blank" : undefined} rel="noopener noreferrer"
                   href={`/origins/${origin.slug}`}
                   data-testid={`home-map-pin-${origin.slug}`}
                   aria-label={`Explore ${origin.region}, ${origin.country}`}
@@ -119,9 +120,9 @@ export function HomeOriginsMap({ origins }: HomeOriginsMapProps) {
             <span>{origins.length} Coffee Belt origins linked to Tampa</span>
           )}
         </span>
-        <Link
+        <Link target={embedded ? "_blank" : undefined} rel="noopener noreferrer"
           href="/origins"
-          className="inline-flex items-center gap-1 font-semibold text-crema-100 transition hover:text-terracotta-400"
+          className="inline-flex min-h-11 items-center gap-1 font-semibold text-crema-100 transition hover:text-terracotta-400"
         >
           Full Interactive Map
           <ArrowRight className="h-3.5 w-3.5" />
@@ -134,11 +135,11 @@ export function HomeOriginsMap({ origins }: HomeOriginsMapProps) {
           Tap an origin to view its story &amp; coffees
         </p>
         <div className="flex flex-wrap gap-2">
-          {origins.slice(0, 6).map((origin) => (
-            <Link
+          {origins.map((origin) => (
+            <Link target={embedded ? "_blank" : undefined} rel="noopener noreferrer"
               key={origin.slug}
               href={`/origins/${origin.slug}`}
-              className="inline-flex min-h-[36px] items-center rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-medium text-crema-100 transition hover:border-terracotta-400 hover:bg-terracotta-600/30"
+              className="inline-flex min-h-11 items-center rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-medium text-crema-100 transition hover:border-terracotta-400 hover:bg-terracotta-600/30"
             >
               {origin.country}
             </Link>

@@ -65,7 +65,7 @@ const TAMPA_EVENTS: TampaEvent[] = [
 export default function EventsPage() {
   return (
     <div className="pt-20">
-      <section className="bg-espresso-950 py-16 text-crema-50">
+      <section className="roastery-wall bg-espresso-950 py-16 text-crema-50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-crema-300">
             For Tampa Locals • County Line Rd. Roastery

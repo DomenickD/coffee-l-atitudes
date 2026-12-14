@@ -61,7 +61,7 @@ export const HERO_CONFIG: HeroConfig = {
   // TODO(client-asset): Toggle to `false` if James/Julio decide to move this headline into "Why Coffee Latitudes".
   keepBeBoldHeadline: true,
   beBoldHeadline: "Be Bold, Be Light, Be What You Want",
-  eyebrow: "23.5° N — 23.5° S • Tampa Roastery & Specialty Café",
+  eyebrow: "Tampa, FL \u00b7 Roastery & Caf\u00e9",
   ctas: {
     left: {
       id: "shop-all-coffee",
@@ -131,8 +131,8 @@ export const WHY_COFFEE_LATITUDES_CONTENT = {
   eyebrow: "Our Mission & Craft • Tampa, FL",
   heading: "Why Coffee Latitudes",
   tagline: "Celebrate the Moment It Hits Your Lips",
-  lead: "Great specialty coffee should feel warm, transparent, and approachable—never intimidating.",
-  body: "Founded by James Frank with over 30 years in specialty coffee and built alongside his wife Olga, Coffee Latitudes exists to bridge Tampa coffee lovers with dedicated family growers across the Bean Belt. Every harvest is cupped, profiled, and roasted in small batches right here on County Line Road—so whether you love bold dark espresso, bright floral light roasts, or smooth chemical-free decaf, you taste the place and the care in every cup.",
+  lead: "What do you like in your cup? That’s where we start.",
+  body: "James and Olga opened Coffee Latitudes to give Tampa neighbors a place to discover coffee together. At our County Line Road café, we roast in small batches and taste each lot. Tell us you love chocolate or citrus and we’ll help you find a cup that fits, then show you where it grew.",
   highlights: [
     {
       title: "Direct Bean Belt Sourcing",
@@ -329,3 +329,6 @@ export const CLIENT_CONTENT_SCAFFOLDS = {
    */
   originStoryOverrides: [] as OriginStoryScaffold[],
 };
+
+// Public HTTPS item pages keyed by Square ITEM ID for embedded recommendations.
+export const squareItemLinks: Record<string, string> = {};

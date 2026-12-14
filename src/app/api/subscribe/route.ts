@@ -19,41 +19,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    let id = `sub_${Date.now()}`;
-    try {
-      const subscriber = await prisma.subscriber.upsert({
-        where: { email: parsed.data.email.toLowerCase() },
-        update: {
-          name: parsed.data.name || undefined,
-        },
-        create: {
-          email: parsed.data.email.toLowerCase(),
-          name: parsed.data.name || null,
-          source: parsed.data.source || "website",
-        },
-      });
-      id = subscriber.id;
-    } catch {
-      console.log(
-        "[Subscribe Lead Fallback]",
-        JSON.stringify({
-          email: parsed.data.email.toLowerCase(),
-          name: parsed.data.name || null,
-          source: parsed.data.source || "website",
-        })
-      );
-    }
+    const subscriber = await prisma.subscriber.upsert({
+      where: { email: parsed.data.email.toLowerCase() },
+      update: {
+        name: parsed.data.name || undefined,
+      },
+      create: {
+        email: parsed.data.email.toLowerCase(),
+        name: parsed.data.name || null,
+        source: parsed.data.source || "website",
+      },
+    });
 
     return NextResponse.json(
       {
         subscribed: true,
-        id,
+        id: subscriber.id,
         message: "Welcome to the Harvest Dispatch.",
       },
       { status: 201 }
     );
-  } catch (error) {
-    console.error("POST /api/subscribe failed:", error);
+  } catch {
     return NextResponse.json(
       { error: "Unable to subscribe right now." },
       { status: 500 }

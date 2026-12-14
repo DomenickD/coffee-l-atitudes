@@ -1,3 +1,5 @@
+import { CoffeeFinder } from "@/components/products/CoffeeFinder";
+import { coffeeOptions } from "@/lib/coffee-match";
 import React, { Suspense } from "react";
 import Link from "next/link";
 import {
@@ -18,7 +20,7 @@ import {
   WHY_COFFEE_LATITUDES_CONTENT,
 } from "@/config/siteConfig";
 import { getFarmLots } from "@/lib/farm-lots";
-import { getMonthlyFeaturedOfferings } from "@/lib/square/catalog";
+import { getCatalog, getMonthlyFeaturedOfferings } from "@/lib/square/catalog";
 import { getVerifiedOrigins } from "@/lib/origins";
 import { HeroPointingStage } from "@/components/hero/HeroPointingStage";
 import { HomeOriginsMap } from "@/components/origins/HomeOriginsMap";
@@ -29,12 +31,13 @@ import { NewsletterSignupBand } from "@/components/newsletter/NewsletterSignupBa
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [farmLots, monthlyFeatured, verifiedOrigins] = await Promise.all([
+  const [farmLots, catalog] = await Promise.all([
     HOME_CONFIG.showHarvestLotsSection ? getFarmLots() : Promise.resolve([]),
-    getMonthlyFeaturedOfferings(),
-    getVerifiedOrigins(),
+    getCatalog(),
   ]);
 
+  const verifiedOrigins = await getVerifiedOrigins(catalog.products);
+  const monthlyFeatured = await getMonthlyFeaturedOfferings(catalog.products);
   const featuredOrigins = verifiedOrigins.filter((o) => o.featured);
 
   const roastLevels = [
@@ -108,11 +111,11 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {WHY_COFFEE_LATITUDES_CONTENT.highlights.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-crema-200 bg-white/90 p-6 shadow-sm"
+                className="border-t border-crema-300 px-3 pt-5 text-center"
               >
                 <h3 className="font-serif text-lg font-semibold text-espresso-950">
                   {item.title}
@@ -124,7 +127,8 @@ export default async function HomePage() {
             ))}
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="#coffee-finder" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-canopy-800 px-6 text-xs font-semibold uppercase tracking-widest text-white hover:bg-canopy-700"><Sparkles size={16}/> Find your coffee</a>
             <Link
               href="/about"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-espresso-900 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-espresso-950 transition hover:bg-espresso-950 hover:text-crema-50"
@@ -155,9 +159,7 @@ export default async function HomePage() {
                 This Month&apos;s Featured Offering
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-espresso-800 sm:text-base">
-                Every month we spotlight one standout bag of coffee, one fresh
-                food special, and one handcrafted beverage from our Tampa bar.
-                Free shipping on coffee orders over $55.
+                A bag to brew at home, a bite from the kitchen and a drink from the bar.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -166,6 +168,9 @@ export default async function HomePage() {
                 className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-espresso-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-crema-50 transition hover:bg-canopy-800"
               >
                 Café Menu
+              </Link>
+              <Link href="/menu#drink-finder" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-canopy-800 px-5 text-xs font-semibold uppercase tracking-widest text-white hover:bg-canopy-700">
+                <Sparkles size={16} /> Find your drink
               </Link>
               <Link
                 href="/shop"
@@ -178,7 +183,7 @@ export default async function HomePage() {
 
           <div
             data-testid="monthly-featured-grid"
-            className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3"
+            className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-3"
           >
             {monthlyFeatured.map((item) => (
               <ProductCard
@@ -191,6 +196,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <CoffeeFinder coffees={coffeeOptions(catalog.products)} />
 
       {/* Shop by Roast Level */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
@@ -317,7 +324,7 @@ export default async function HomePage() {
                   <div className="mt-4 flex flex-wrap items-center gap-4">
                     <Link
                       href={`/origins/${origin.slug}`}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta-400 hover:text-white"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta-400 hover:text-white"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       Read the Story
@@ -325,7 +332,7 @@ export default async function HomePage() {
                     </Link>
                     <Link
                       href={`/origins?origin=${origin.slug}#${origin.slug}`}
-                      className="inline-flex min-h-[36px] items-center text-xs font-medium text-crema-200/80 underline decoration-crema-300/40 underline-offset-2 hover:text-white"
+                      className="inline-flex min-h-11 items-center text-xs font-medium text-crema-200/80 underline decoration-crema-300/40 underline-offset-2 hover:text-white"
                     >
                       Pin on Map
                     </Link>
@@ -336,6 +343,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <NewsletterSignupBand />
 
       {/* Brewers, Grinders & Subscriptions Spotlight */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
@@ -435,8 +444,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Prominent On-Page Newsletter Signup Band (Wholesale section removed from Home) */}
-      <NewsletterSignupBand />
+
     </>
   );
 }

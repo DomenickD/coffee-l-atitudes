@@ -62,7 +62,7 @@ export default async function OriginStoryPage({
   return (
     <div className="pt-20">
       {/* Story Hero */}
-      <section className="relative overflow-hidden bg-espresso-950 py-16 text-crema-50">
+      <section className="relative overflow-hidden roastery-wall bg-espresso-950 py-16 text-crema-50">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"

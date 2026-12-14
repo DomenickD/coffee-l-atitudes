@@ -33,7 +33,7 @@ export default async function AboutPage() {
   return (
     <div className="pt-20">
       {/* Editorial Story Header */}
-      <section className="bg-espresso-950 py-14 text-crema-50 sm:py-20">
+      <section className="roastery-wall bg-espresso-950 py-14 text-crema-50 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.26em] text-crema-300 sm:tracking-[0.32em]">
             From Our Family to Yours • Tampa, Florida

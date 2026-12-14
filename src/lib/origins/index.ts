@@ -44,8 +44,8 @@ export function enrichOrigin(
 /**
  * Returns only verified origins enriched with live Square product & stock data.
  */
-export async function getVerifiedOrigins(): Promise<EnrichedOrigin[]> {
-  const { products } = await getCatalog();
+export async function getVerifiedOrigins(catalog?: NormalizedProduct[]): Promise<EnrichedOrigin[]> {
+  const products = catalog ?? (await getCatalog()).products;
   return ORIGINS_DATA.filter((o) => o.verified).map((o) =>
     enrichOrigin(o, products)
   );

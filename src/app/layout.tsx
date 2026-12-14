@@ -1,10 +1,8 @@
+import { getImageProps } from "next/image";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { CartProvider } from "@/components/cart/CartContext";
-import { Navbar } from "@/components/layout/Navbar";
-import { CartDrawer } from "@/components/cart/CartDrawer";
-import { Footer } from "@/components/layout/Footer";
+import { Storefront } from "@/components/layout/Storefront";
 import { STORE_EMAIL } from "@/lib/square/client";
 
 const playfair = Playfair_Display({
@@ -23,6 +21,10 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
+});
+
+const { props: brick } = getImageProps({
+  src: "/images/brickbackground.png", alt: "", width: 384, height: 480,
 });
 
 const SITE_URL =
@@ -92,19 +94,14 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${inter.variable} ${jetbrains.variable}`}
     >
-      <body className="flex min-h-screen flex-col font-sans">
+      <body style={{ "--brick": "url(" + brick.src + ")" } as React.CSSProperties} className="flex min-h-screen flex-col font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(LOCAL_BUSINESS_JSON_LD),
           }}
         />
-        <CartProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CartDrawer />
-        </CartProvider>
+        <Storefront>{children}</Storefront>
       </body>
     </html>
   );
